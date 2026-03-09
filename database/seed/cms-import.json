@@ -1,0 +1,727 @@
+{
+  "version": "1.0",
+  "site": {
+    "url": "https://pulsar-framework.com",
+    "settings": {
+      "site_title": "Pulsar Framework",
+      "site_description": "Precision-engineered PHP for systems that cannot fail.",
+      "site_tagline": "Engineered for certainty.",
+      "site_url": "https://pulsar-framework.com",
+      "site_locale": "en",
+      "site_timezone": "Europe/Brussels"
+    }
+  },
+
+  "content": [
+    {
+      "content_type": "page",
+      "status": "draft",
+      "author_id": "019cd31f-e597-7550-a825-11c2af83fae6",
+      "translations": {
+        "en": {
+          "title": "Pulsar Framework",
+          "slug_segment": "",
+          "path": "",
+          "body": "<section class=\"hero\"><h1>Precision-engineered PHP for systems that cannot fail.</h1><p class=\"hero__lead\">Pulsar is a PHP 8.5+ HMVC framework built for mission-critical applications in banking, healthcare, legal, and regulated industries. Every route is declared. Every action is auditable. Every boundary is enforced.</p><div class=\"hero__ctas\"><a href=\"/docs/getting-started\" class=\"btn btn--primary btn--lg\">Get started</a> <a href=\"https://github.com/LennyObez/pulsar-framework\" class=\"btn btn--secondary btn--lg\" target=\"_blank\" rel=\"noopener\">View on GitHub</a></div></section><section class=\"social-proof\"><div class=\"social-proof__grid\"><div class=\"social-proof__item\"><span class=\"social-proof__value\">36</span><span class=\"social-proof__label\">Core subsystems</span></div><div class=\"social-proof__item\"><span class=\"social-proof__value\">15</span><span class=\"social-proof__label\">Extensions</span></div><div class=\"social-proof__item\"><span class=\"social-proof__value\">PHP 8.5+</span><span class=\"social-proof__label\">Native types, enums, fibers</span></div><div class=\"social-proof__item\"><span class=\"social-proof__value\">Apache 2.0</span><span class=\"social-proof__label\">Open source license</span></div></div></section><section class=\"differentiators\"><h2>Why teams choose Pulsar</h2><div class=\"differentiators__grid\"><div class=\"differentiators__card\"><div class=\"differentiators__icon\"><i class=\"fa-solid fa-shield-halved\"></i></div><h3>Compliance by design</h3><p>GDPR, PCI DSS, NIS2, SOC 2, ISO 27001, and healthcare compliance controls are architectural decisions, not afterthought plugins. Install a control pack during project creation and get pre-configured middleware, audit event definitions, data retention policies, and a compliance matrix document.</p><a href=\"/features/compliance\">Learn about compliance</a></div><div class=\"differentiators__card\"><div class=\"differentiators__icon\"><i class=\"fa-solid fa-fingerprint\"></i></div><h3>Tamper-evident audit logging</h3><p>Every auditable action produces an HMAC-chained log entry. The chain is cryptographically verifiable: if any entry is modified, reordered, or deleted, the chain breaks. This satisfies PCI DSS Requirement 10, HIPAA audit controls, SOC 2 CC7, and NIS2 incident traceability requirements.</p><a href=\"/docs/observability/audit-logging\">Read the audit docs</a></div><div class=\"differentiators__card\"><div class=\"differentiators__icon\"><i class=\"fa-solid fa-chart-line\"></i></div><h3>Built-in observability</h3><p>Studio Console is a built-in observability dashboard for real-time request metrics, distributed tracing, structured logging, and event collection. Monitor latency percentiles, memory usage, database query counts, cache hit rates, and queue throughput without any external service. When you need to integrate with Datadog, Grafana, or Jaeger, the OpenTelemetry extension exports traces and metrics in OTLP format.</p><a href=\"/features/observability\">Explore observability</a></div><div class=\"differentiators__card\"><div class=\"differentiators__icon\"><i class=\"fa-solid fa-puzzle-piece\"></i></div><h3>Extension-first architecture</h3><p>Pulsar ships 15 first-party extensions: CMS, ORM, Admin Panel, Form Builder, Payments, OAuth2, WebAuthn, Social SSO, GraphQL, OpenTelemetry, MCP Server, PSR-7 Bridge, Accessibility, Analytics, and gRPC. Each extension has a JSON manifest declaring its dependencies, trust tier, provided services, routes, and commands. The extension loader validates compatibility, resolves dependencies, and enforces trust boundaries.</p><a href=\"/features/extensions\">Browse extensions</a></div><div class=\"differentiators__card\"><div class=\"differentiators__icon\"><i class=\"fa-solid fa-gauge-high\"></i></div><h3>Performance budgets as CI policy</h3><p>Define response time limits, memory caps, and query count thresholds per route. Pulsar enforces these budgets in your CI pipeline: if a route exceeds its budget, the build fails. No more \"we'll optimize later.\" Routing uses O(1) static lookup for constant-time matching. Config and routes are compiled and cached in production. The container caches resolution hints for fast autowiring.</p><a href=\"/features/performance\">See benchmarks</a></div><div class=\"differentiators__card\"><div class=\"differentiators__icon\"><i class=\"fa-solid fa-code\"></i></div><h3>Explicit over magic</h3><p>No hidden behavior. Every route is declared in code, not inferred from directory structure. Every service binding is registered in a container, not auto-discovered by scanning. Every middleware is listed explicitly on a route, not applied by convention. Your code is your documentation. When something goes wrong, the stack trace shows exactly what happened and why, because there is no magic to hide behind.</p><a href=\"/why-pulsar\">See the philosophy</a></div></div></section><section class=\"code-showcase\"><h2>See it in action</h2><p>Clean, explicit PHP. No annotations, no attributes-as-configuration, no convention-based file scanning. You write what you mean.</p><div class=\"code-showcase__tabs\"><div class=\"code-showcase__tab\" data-tab=\"extension\"><h3>Extension registration</h3><pre><code class=\"language-php\">&lt;?php\n\ndeclare(strict_types=1);\n\nnamespace Pulsar\\Extension\\Audit;\n\nuse Pulsar\\Extensibility\\ExtensionInterface;\nuse Pulsar\\Container\\ContainerInterface;\nuse Pulsar\\Routing\\RouterInterface;\n\nfinal class AuditExtension implements ExtensionInterface\n{\n    public function register(ContainerInterface $container): void\n    {\n        $container->bind(\n            AuditServiceInterface::class,\n            AuditService::class,\n        );\n    }\n\n    public function boot(\n        ContainerInterface $container,\n        RouterInterface $router,\n    ): void {\n        $router->group('/api/v1/audit', function (RouterInterface $r): void {\n            $r->get('/trail', [AuditController::class, 'trail']);\n            $r->get('/verify/{hash}', [AuditController::class, 'verify']);\n        });\n    }\n}</code></pre></div><div class=\"code-showcase__tab\" data-tab=\"audit\"><h3>Audit logging</h3><pre><code class=\"language-php\">&lt;?php\n\n// Every audit entry is HMAC-chained to its predecessor.\n// Tampering with any entry breaks the cryptographic chain.\n\n$auditService->log(\n    event: AuditEvent::UserLogin,\n    actor: $user->id,\n    context: [\n        'ip' => $request->clientIp(),\n        'user_agent' => $request->userAgent(),\n        'method' => '2fa_totp',\n    ],\n);\n\n// Verify chain integrity at any time\n$result = $auditService->verifyChain(\n    from: new DateTimeImmutable('-24 hours'),\n    to: new DateTimeImmutable('now'),\n);\n\nassert($result->isValid()); // true if no entries were tampered with</code></pre></div><div class=\"code-showcase__tab\" data-tab=\"budget\"><h3>Performance budget</h3><pre><code class=\"language-php\">&lt;?php\n\n// config/performance.php\nreturn [\n    'budgets' => [\n        'api.*' => [\n            'response_time_ms' => 200,\n            'memory_mb' => 32,\n            'query_count' => 10,\n        ],\n        'web.home' => [\n            'response_time_ms' => 500,\n            'memory_mb' => 64,\n            'query_count' => 20,\n        ],\n    ],\n    'enforcement' => 'ci',  // fail CI build if budget exceeded\n];</code></pre></div></div></section><section class=\"ecosystem\"><h2>15 first-party extensions</h2><p>Every extension is maintained alongside the framework, tested against the same CI pipeline, and released in lockstep. No version mismatch surprises.</p><div class=\"ecosystem__grid\"><div class=\"ecosystem__item\"><strong>CMS</strong><span>Content management with workflows, versioning, and import/export</span></div><div class=\"ecosystem__item\"><strong>ORM</strong><span>Database abstraction with migrations, query builder, and relationships</span></div><div class=\"ecosystem__item\"><strong>Admin</strong><span>Administration panel with RBAC, 2FA, and audit dashboard</span></div><div class=\"ecosystem__item\"><strong>Form</strong><span>Form builder with validation, CSRF, and accessibility</span></div><div class=\"ecosystem__item\"><strong>Payments</strong><span>Payment processing with Stripe, Mollie, and webhook handling</span></div><div class=\"ecosystem__item\"><strong>OAuth2</strong><span>OAuth 2.0 server with PKCE, refresh tokens, and scopes</span></div><div class=\"ecosystem__item\"><strong>WebAuthn</strong><span>Passwordless authentication with FIDO2 hardware keys</span></div><div class=\"ecosystem__item\"><strong>Social SSO</strong><span>Social login with GitHub, Google, Microsoft, and Apple</span></div><div class=\"ecosystem__item\"><strong>GraphQL</strong><span>GraphQL server with schema-first design and batching</span></div><div class=\"ecosystem__item\"><strong>OpenTelemetry</strong><span>OTLP export for Datadog, Grafana, Jaeger, and Honeycomb</span></div><div class=\"ecosystem__item\"><strong>MCP Server</strong><span>Model Context Protocol server for AI agent integration</span></div><div class=\"ecosystem__item\"><strong>PSR-7 Bridge</strong><span>Interoperability with PSR-7/PSR-15 middleware</span></div><div class=\"ecosystem__item\"><strong>Accessibility</strong><span>Automated WCAG 2.1 AA testing and reporting</span></div><div class=\"ecosystem__item\"><strong>gRPC</strong><span>gRPC server and client with Protobuf code generation</span></div><div class=\"ecosystem__item\"><strong>Studio</strong><span>Observability console with real-time metrics and tracing</span></div></div></section><section class=\"industries\"><h2>Built for regulated industries</h2><div class=\"industries__grid\"><div class=\"industries__card\"><h3>Banking and payments</h3><p>PCI DSS compliance controls, transaction audit trails, encrypted storage for sensitive data, rate limiting on financial endpoints, and Argon2id password hashing. The banking control pack provides pre-configured middleware for PSD2 Strong Customer Authentication and DORA incident reporting.</p><ul><li>PCI DSS Requirement 10 (audit trails)</li><li>PSD2 SCA (Strong Customer Authentication)</li><li>DORA (Digital Operational Resilience Act)</li></ul></div><div class=\"industries__card\"><h3>Healthcare</h3><p>HIPAA-aware audit logging, encrypted PHI storage, access control matrices for patient data, session timeout policies, and breach notification workflows. The healthcare control pack configures minimum necessary access patterns and audit retention policies.</p><ul><li>HIPAA Security Rule</li><li>HIPAA Privacy Rule</li><li>HITECH breach notification</li></ul></div><div class=\"industries__card\"><h3>Legal and e-signature</h3><p>eIDAS-compatible timestamping, document integrity verification with HMAC chains, role-based access to case files, and audit trails for every document access. The legal control pack provides templates for data processing agreements and retention schedules.</p><ul><li>eIDAS (Electronic Identification)</li><li>GDPR data processing</li><li>Legal professional privilege controls</li></ul></div></div></section><section class=\"getting-started\"><h2>Up and running in 3 commands</h2><div class=\"getting-started__steps\"><div class=\"getting-started__step\"><span class=\"getting-started__number\">1</span><code>composer create-project lennyobez/pulsar-skeleton my-app</code><p>Scaffold a new project with the web preset. Secure keys are generated automatically.</p></div><div class=\"getting-started__step\"><span class=\"getting-started__number\">2</span><code>cd my-app</code><p>Enter your project directory. Config files, public entry point, and directory structure are ready.</p></div><div class=\"getting-started__step\"><span class=\"getting-started__number\">3</span><code>composer serve</code><p>Start the built-in development server on localhost:8000. Open your browser and start building.</p></div></div><p>Requirements: PHP 8.5+, ext-sodium, ext-mbstring, ext-pdo. See the <a href=\"/docs/getting-started/installation\">installation guide</a> for detailed setup instructions.</p></section><section class=\"newsletter\"><h2>Stay updated</h2><p>Get release announcements, tutorials, and compliance updates. No spam. Unsubscribe anytime.</p></section>",
+          "excerpt": "PHP 8.5+ HMVC framework engineered for mission-critical, regulated environments. Compliance by design, tamper-evident audit logging, built-in observability.",
+          "meta_title": "Pulsar Framework -- PHP 8.5+ HMVC framework for regulated industries",
+          "meta_description": "Pulsar is a precision-engineered PHP 8.5+ HMVC framework for mission-critical applications. Built-in compliance, tamper-evident audit logging, observability, and extension-first architecture."
+        },
+        "fr": {
+          "title": "Pulsar Framework",
+          "slug_segment": "",
+          "path": "",
+          "body": "<section class=\"hero\"><h1>PHP de precision pour les systemes qui ne peuvent pas echouer.</h1><p class=\"hero__lead\">Pulsar est un framework PHP 8.5+ HMVC concu pour les applications critiques dans la banque, la sante, le juridique et les industries reglementees. Chaque route est declaree. Chaque action est auditable. Chaque frontiere est appliquee.</p><div class=\"hero__ctas\"><a href=\"/fr/docs/getting-started\" class=\"btn btn--primary btn--lg\">Commencer</a> <a href=\"https://github.com/LennyObez/pulsar-framework\" class=\"btn btn--secondary btn--lg\" target=\"_blank\" rel=\"noopener\">Voir sur GitHub</a></div></section><section class=\"social-proof\"><div class=\"social-proof__grid\"><div class=\"social-proof__item\"><span class=\"social-proof__value\">36</span><span class=\"social-proof__label\">Sous-systemes</span></div><div class=\"social-proof__item\"><span class=\"social-proof__value\">15</span><span class=\"social-proof__label\">Extensions</span></div><div class=\"social-proof__item\"><span class=\"social-proof__value\">PHP 8.5+</span><span class=\"social-proof__label\">Types natifs, enums, fibers</span></div><div class=\"social-proof__item\"><span class=\"social-proof__value\">Apache 2.0</span><span class=\"social-proof__label\">Licence open source</span></div></div></section><section class=\"differentiators\"><h2>Pourquoi les equipes choisissent Pulsar</h2><div class=\"differentiators__grid\"><div class=\"differentiators__card\"><div class=\"differentiators__icon\"><i class=\"fa-solid fa-shield-halved\"></i></div><h3>Conformite par conception</h3><p>Les controles RGPD, PCI DSS, NIS2, SOC 2, ISO 27001 et sante sont des decisions architecturales, pas des plugins ajoutes apres coup. Installez un pack de controle lors de la creation du projet : middleware preconfigure, definitions d'evenements d'audit, politiques de retention des donnees et matrice de conformite inclus.</p><a href=\"/fr/fonctionnalites/conformite\">En savoir plus sur la conformite</a></div><div class=\"differentiators__card\"><div class=\"differentiators__icon\"><i class=\"fa-solid fa-fingerprint\"></i></div><h3>Journalisation d'audit inviolable</h3><p>Chaque action auditable produit une entree de journal chainee par HMAC. La chaine est verifiable cryptographiquement : si une entree est modifiee, reordonnee ou supprimee, la chaine se brise. Conforme a PCI DSS Exigence 10, controles d'audit HIPAA, SOC 2 CC7 et tracabilite NIS2.</p><a href=\"/fr/docs/observability/audit-logging\">Lire la documentation d'audit</a></div><div class=\"differentiators__card\"><div class=\"differentiators__icon\"><i class=\"fa-solid fa-chart-line\"></i></div><h3>Observabilite integree</h3><p>Studio Console est un tableau de bord d'observabilite integre pour les metriques en temps reel, le tracing distribue, la journalisation structuree et la collecte d'evenements. Surveillez la latence, l'utilisation memoire, les requetes de base de donnees, les taux de cache et le debit des files d'attente sans service externe. Pour l'integration avec Datadog, Grafana ou Jaeger, l'extension OpenTelemetry exporte les traces au format OTLP.</p><a href=\"/fr/fonctionnalites/observabilite\">Explorer l'observabilite</a></div><div class=\"differentiators__card\"><div class=\"differentiators__icon\"><i class=\"fa-solid fa-puzzle-piece\"></i></div><h3>Architecture extensible</h3><p>15 extensions officielles : CMS, ORM, Panel Admin, Formulaires, Paiements, OAuth2, WebAuthn, SSO Social, GraphQL, OpenTelemetry, MCP Server, Bridge PSR-7, Accessibilite, Analytics et gRPC. Chaque extension a un manifeste JSON declarant ses dependances, son niveau de confiance, ses services, routes et commandes.</p><a href=\"/fr/fonctionnalites/extensions\">Parcourir les extensions</a></div><div class=\"differentiators__card\"><div class=\"differentiators__icon\"><i class=\"fa-solid fa-gauge-high\"></i></div><h3>Budgets de performance en CI</h3><p>Definissez des limites de temps de reponse, de memoire et de nombre de requetes par route. Pulsar les applique dans votre pipeline CI : si une route depasse son budget, le build echoue. Le routage utilise un lookup O(1) pour les routes statiques. Config et routes sont compilees et cachees en production.</p><a href=\"/fr/fonctionnalites/performance\">Voir les benchmarks</a></div><div class=\"differentiators__card\"><div class=\"differentiators__icon\"><i class=\"fa-solid fa-code\"></i></div><h3>Explicite plutot que magique</h3><p>Aucun comportement cache. Chaque route est declaree dans le code, pas inferee de la structure des dossiers. Chaque binding de service est enregistre dans un conteneur, pas auto-decouvert par scan. Votre code est votre documentation. Quand quelque chose ne fonctionne pas, la trace d'execution montre exactement ce qui s'est passe et pourquoi.</p><a href=\"/fr/pourquoi-pulsar\">Voir la philosophie</a></div></div></section><section class=\"industries\"><h2>Concu pour les industries reglementees</h2><div class=\"industries__grid\"><div class=\"industries__card\"><h3>Banque et paiements</h3><p>Controles PCI DSS, pistes d'audit de transactions, stockage chiffre des donnees sensibles, limitation de debit sur les endpoints financiers et hachage Argon2id. Le pack bancaire fournit un middleware preconfigure pour l'authentification forte PSD2 et le reporting DORA.</p></div><div class=\"industries__card\"><h3>Sante</h3><p>Journalisation d'audit compatible HIPAA, stockage chiffre des donnees de sante, matrices de controle d'acces pour les donnees patients, politiques de timeout de session et workflows de notification de violation.</p></div><div class=\"industries__card\"><h3>Juridique et e-signature</h3><p>Horodatage compatible eIDAS, verification d'integrite des documents par chaines HMAC, acces base sur les roles aux dossiers juridiques et pistes d'audit pour chaque acces document.</p></div></div></section><section class=\"getting-started\"><h2>Operationnel en 3 commandes</h2><div class=\"getting-started__steps\"><div class=\"getting-started__step\"><span class=\"getting-started__number\">1</span><code>composer create-project lennyobez/pulsar-skeleton mon-app</code><p>Scaffoldez un nouveau projet avec le preset web. Les cles securisees sont generees automatiquement.</p></div><div class=\"getting-started__step\"><span class=\"getting-started__number\">2</span><code>cd mon-app</code><p>Entrez dans le repertoire du projet. Fichiers de config, point d'entree et structure prets.</p></div><div class=\"getting-started__step\"><span class=\"getting-started__number\">3</span><code>composer serve</code><p>Demarrez le serveur de developpement sur localhost:8000.</p></div></div></section>",
+          "excerpt": "Framework PHP 8.5+ HMVC concu pour les environnements critiques et reglementes. Conformite par conception, journalisation d'audit inviolable, observabilite integree.",
+          "meta_title": "Pulsar Framework -- Framework PHP 8.5+ HMVC pour industries reglementees",
+          "meta_description": "Pulsar est un framework PHP 8.5+ HMVC de precision pour les applications critiques. Conformite integree, journalisation d'audit inviolable, observabilite et architecture extensible."
+        },
+        "nl": {
+          "title": "Pulsar Framework",
+          "slug_segment": "",
+          "path": "",
+          "body": "<section class=\"hero\"><h1>Precisie-PHP voor systemen die niet mogen falen.</h1><p class=\"hero__lead\">Pulsar is een PHP 8.5+ HMVC framework gebouwd voor bedrijfskritische toepassingen in bankwezen, gezondheidszorg, juridische sector en gereguleerde industrieen. Elke route wordt gedeclareerd. Elke actie is controleerbaar. Elke grens wordt gehandhaafd.</p><div class=\"hero__ctas\"><a href=\"/nl/docs/getting-started\" class=\"btn btn--primary btn--lg\">Aan de slag</a> <a href=\"https://github.com/LennyObez/pulsar-framework\" class=\"btn btn--secondary btn--lg\" target=\"_blank\" rel=\"noopener\">Bekijk op GitHub</a></div></section><section class=\"differentiators\"><h2>Waarom teams Pulsar kiezen</h2><div class=\"differentiators__grid\"><div class=\"differentiators__card\"><h3>Compliance by design</h3><p>AVG, PCI DSS, NIS2, SOC 2, ISO 27001 en gezondheidszorg-controles zijn architecturale beslissingen, geen nagedachte plugins. Installeer een controlepakket bij projectcreatie en krijg vooraf geconfigureerde middleware, auditgebeurtenisdefinities, gegevensretentiebeleid en een compliancematrix.</p></div><div class=\"differentiators__card\"><h3>Fraudebestendige auditlogging</h3><p>Elke controleerbare actie produceert een HMAC-geketende logvermelding. De keten is cryptografisch verifieerbaar: als een vermelding wordt gewijzigd, herschikt of verwijderd, breekt de keten.</p></div><div class=\"differentiators__card\"><h3>Ingebouwde observabiliteit</h3><p>Studio Console is een ingebouwd observabiliteitsdashboard voor realtime request-metrics, distributed tracing, gestructureerde logging en event-collectie. Geen externe services nodig.</p></div><div class=\"differentiators__card\"><h3>Extensie-eerste architectuur</h3><p>15 officiele extensies: CMS, ORM, Admin Panel, Formulieren, Betalingen, OAuth2, WebAuthn, Social SSO, GraphQL, OpenTelemetry en meer. Elke extensie heeft een JSON-manifest met afhankelijkheden en vertrouwensniveaus.</p></div><div class=\"differentiators__card\"><h3>Prestatiebudgetten in CI</h3><p>Definieer responstijdlimieten, geheugenplafonds en query-drempels per route. Pulsar handhaaft deze in uw CI-pipeline.</p></div><div class=\"differentiators__card\"><h3>Expliciet boven magie</h3><p>Geen verborgen gedrag. Elke route, service-binding en middleware wordt expliciet gedeclareerd. Uw code is uw documentatie.</p></div></div></section><section class=\"getting-started\"><h2>Operationeel in 3 commando's</h2><div class=\"getting-started__steps\"><div class=\"getting-started__step\"><code>composer create-project lennyobez/pulsar-skeleton mijn-app</code></div><div class=\"getting-started__step\"><code>cd mijn-app</code></div><div class=\"getting-started__step\"><code>composer serve</code></div></div></section>",
+          "excerpt": "PHP 8.5+ HMVC framework ontworpen voor bedrijfskritische, gereguleerde omgevingen.",
+          "meta_title": "Pulsar Framework -- PHP 8.5+ HMVC framework voor gereguleerde industrieen",
+          "meta_description": "Pulsar is een precisie-PHP 8.5+ HMVC framework voor bedrijfskritische toepassingen. Ingebouwde compliance, fraudebestendige auditlogging, observabiliteit en extensie-architectuur."
+        },
+        "de": {
+          "title": "Pulsar Framework",
+          "slug_segment": "",
+          "path": "",
+          "body": "<section class=\"hero\"><h1>Prazisions-PHP fur Systeme, die nicht versagen durfen.</h1><p class=\"hero__lead\">Pulsar ist ein PHP 8.5+ HMVC Framework fur unternehmenskritische Anwendungen in Banken, Gesundheitswesen, Rechtswesen und regulierten Branchen. Jede Route wird deklariert. Jede Aktion ist auditierbar. Jede Grenze wird durchgesetzt.</p><div class=\"hero__ctas\"><a href=\"/de/docs/getting-started\" class=\"btn btn--primary btn--lg\">Erste Schritte</a> <a href=\"https://github.com/LennyObez/pulsar-framework\" class=\"btn btn--secondary btn--lg\" target=\"_blank\" rel=\"noopener\">Auf GitHub ansehen</a></div></section><section class=\"differentiators\"><h2>Warum Teams Pulsar wahlen</h2><div class=\"differentiators__grid\"><div class=\"differentiators__card\"><h3>Compliance by Design</h3><p>DSGVO, PCI DSS, NIS2, SOC 2, ISO 27001 und Gesundheitswesen-Kontrollen sind architektonische Entscheidungen, keine nachtraglichen Plugins. Installieren Sie ein Kontrollpaket bei der Projekterstellung und erhalten Sie vorkonfigurierte Middleware, Audit-Ereignisdefinitionen, Datenaufbewahrungsrichtlinien und eine Compliance-Matrix.</p></div><div class=\"differentiators__card\"><h3>Manipulationssicheres Audit-Logging</h3><p>Jede auditierbare Aktion erzeugt einen HMAC-verketteten Logeintrag. Die Kette ist kryptografisch verifizierbar: Wenn ein Eintrag geandert, umgeordnet oder geloscht wird, bricht die Kette.</p></div><div class=\"differentiators__card\"><h3>Integrierte Observability</h3><p>Studio Console ist ein integriertes Observability-Dashboard fur Echtzeit-Metriken, verteiltes Tracing, strukturiertes Logging und Event-Erfassung. Keine externen Dienste erforderlich.</p></div><div class=\"differentiators__card\"><h3>Erweiterungs-orientierte Architektur</h3><p>15 offizielle Erweiterungen: CMS, ORM, Admin-Panel, Formulare, Zahlungen, OAuth2, WebAuthn, Social SSO, GraphQL, OpenTelemetry und mehr.</p></div><div class=\"differentiators__card\"><h3>Performance-Budgets in CI</h3><p>Definieren Sie Antwortzeit-Limits, Speicherobergrenzen und Query-Schwellenwerte pro Route. Pulsar erzwingt diese in Ihrer CI-Pipeline.</p></div><div class=\"differentiators__card\"><h3>Explizit statt magisch</h3><p>Kein verstecktes Verhalten. Jede Route, Service-Bindung und Middleware wird explizit deklariert. Ihr Code ist Ihre Dokumentation.</p></div></div></section><section class=\"getting-started\"><h2>In 3 Befehlen einsatzbereit</h2><div class=\"getting-started__steps\"><div class=\"getting-started__step\"><code>composer create-project lennyobez/pulsar-skeleton meine-app</code></div><div class=\"getting-started__step\"><code>cd meine-app</code></div><div class=\"getting-started__step\"><code>composer serve</code></div></div></section>",
+          "excerpt": "PHP 8.5+ HMVC Framework fur unternehmenskritische, regulierte Umgebungen.",
+          "meta_title": "Pulsar Framework -- PHP 8.5+ HMVC Framework fur regulierte Branchen",
+          "meta_description": "Pulsar ist ein prazisionsgefertigtes PHP 8.5+ HMVC Framework fur unternehmenskritische Anwendungen."
+        }
+      },
+      "blocks": [
+        {
+          "blockType": "feature_grid",
+          "sort_order": 1,
+          "data": {
+            "columns": 3,
+            "features": [
+              {"icon": "fa-shield-halved", "title": "Compliance by design", "description": "GDPR, PCI DSS, NIS2, SOC 2, ISO 27001 and healthcare controls built into the framework core.", "link": "/features/compliance"},
+              {"icon": "fa-fingerprint", "title": "Tamper-evident audit logging", "description": "HMAC-chained audit logs with cryptographic integrity verification. Every action is traceable.", "link": "/docs/observability/audit-logging"},
+              {"icon": "fa-chart-line", "title": "Built-in observability", "description": "Studio Console for real-time metrics, tracing, and event collection. No third-party required.", "link": "/features/observability"},
+              {"icon": "fa-puzzle-piece", "title": "Extension-first architecture", "description": "15 first-party extensions. Modular, discoverable, dependency-resolved. Build yours in minutes.", "link": "/features/extensions"},
+              {"icon": "fa-gauge-high", "title": "Performance budgets as CI policy", "description": "Enforce response time, memory, and query count limits in your CI pipeline.", "link": "/features/performance"},
+              {"icon": "fa-code", "title": "Explicit over magic", "description": "No hidden behavior. Every route, binding, and middleware is declared. Your code is your documentation.", "link": "/why-pulsar"}
+            ]
+          }
+        }
+      ]
+    },
+
+    {
+      "content_type": "page",
+      "status": "draft",
+      "author_id": "019cd31f-e597-7550-a825-11c2af83fae6",
+      "translations": {
+        "en": {
+          "title": "Features",
+          "slug_segment": "features",
+          "path": "features",
+          "body": "<h1>Built for the systems that matter most</h1><p class=\"lead\">Pulsar provides 36 core subsystems, 15 first-party extensions, and a security-first architecture designed for regulated industries. Every feature is explicit, auditable, and tested at the boundary level.</p><section class=\"features-overview\"><h2>Core subsystems</h2><p>Pulsar's core includes HTTP handling, routing with O(1) static lookup, a PSR-11 container with autowiring, middleware pipeline (PSR-15), configuration management with typed DTOs, event dispatching, caching (filesystem, Redis, Memcached, APCu), validation, form handling, view rendering with sandboxed templates, internationalization with ICU MessageFormat, mail with driver abstraction, notifications, queue processing, scheduling, and more.</p><p>Each subsystem is wired into the kernel through a dedicated wiring class that implements <code>ServiceWiringInterface</code>. This means every subsystem has a single, auditable point of registration. No scanning, no magic discovery, no \"it works because the file is in the right directory.\"</p><h2>Security baseline</h2><p>Security is not a feature in Pulsar. It is the baseline that every application starts from.</p><ul><li><strong>Authentication</strong> -- SessionGuard for web, TokenGuard (Bearer) for API. Argon2id password hashing. Session regeneration on privilege change. Rate-limited login with exponential backoff.</li><li><strong>Encryption</strong> -- libsodium (XChaCha20-Poly1305) or AES-256-GCM. Master key derivation for subkeys. No plaintext secrets stored anywhere.</li><li><strong>CSRF protection</strong> -- Automatic token management with form field and header support. Trusted origins configuration.</li><li><strong>Security headers</strong> -- HSTS, CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, Cross-Origin policies. Configurable per page type.</li><li><strong>Rate limiting</strong> -- Per-route limits with configurable windows. IP-based and user-based keys. Sliding window algorithm.</li><li><strong>Audit logging</strong> -- HMAC-chained entries with cryptographic integrity verification. Tamper detection built in.</li></ul><h2>Extension ecosystem</h2><p>Every capability beyond the core is an extension. Extensions have a JSON manifest, a lifecycle (register, preBoot, boot, postBoot), dependency resolution, and trust tiers (core, verified, community, untrusted). The framework never loads code it hasn't validated.</p><div class=\"features-overview__grid\"><div class=\"features-overview__card\"><h3><a href=\"/features/compliance\">Compliance</a></h3><p>Control packs for PCI DSS, GDPR, NIS2, SOC 2, ISO 27001, and healthcare. Pre-configured middleware, audit policies, and compliance documentation.</p></div><div class=\"features-overview__card\"><h3><a href=\"/features/observability\">Observability</a></h3><p>Studio Console for real-time metrics, distributed tracing, structured logging, and event collection. OpenTelemetry export.</p></div><div class=\"features-overview__card\"><h3><a href=\"/features/extensions\">Extensions</a></h3><p>15 first-party extensions with manifest-based discovery, dependency resolution, and trust tiers. Build and publish your own.</p></div><div class=\"features-overview__card\"><h3><a href=\"/features/performance\">Performance</a></h3><p>O(1) route lookup, compiled config caching, autowiring hints, and performance budgets enforced in CI.</p></div><div class=\"features-overview__card\"><h3><a href=\"/features/security\">Security</a></h3><p>OWASP Top 10 mitigated by default. Argon2id, libsodium, HMAC audit logging, CSRF, CSP, rate limiting.</p></div></div></section><section class=\"approach-comparison\"><h2>Approach comparison</h2><p>How Pulsar's approach differs from convention-based and component-based frameworks.</p><table><thead><tr><th>Aspect</th><th>Convention-based</th><th>Component-based</th><th>Pulsar</th></tr></thead><tbody><tr><td>Route definition</td><td>File-based or annotation</td><td>YAML/XML/PHP config</td><td>Explicit PHP in extension boot</td></tr><tr><td>Service binding</td><td>Auto-discovery</td><td>Compiler passes</td><td>Explicit container binding</td></tr><tr><td>Middleware</td><td>Global + group convention</td><td>Listener/subscriber</td><td>Named aliases + route-level</td></tr><tr><td>Audit logging</td><td>Package required</td><td>Bundle required</td><td>Built-in HMAC chain</td></tr><tr><td>Compliance</td><td>External packages</td><td>External bundles</td><td>Control packs in core</td></tr><tr><td>Observability</td><td>External service</td><td>External bundle</td><td>Studio Console built-in</td></tr><tr><td>Boundary enforcement</td><td>Convention only</td><td>Bundles, weak</td><td>CI-enforced, Deptrac + custom</td></tr></tbody></table></section>",
+          "meta_title": "Features -- Pulsar Framework",
+          "meta_description": "Explore Pulsar's features: 36 core subsystems, compliance controls, tamper-evident audit logging, observability console, extension system, performance budgets, and security baseline."
+        },
+        "fr": {
+          "title": "Fonctionnalites",
+          "slug_segment": "fonctionnalites",
+          "path": "fonctionnalites",
+          "body": "<h1>Concu pour les systemes qui comptent le plus</h1><p class=\"lead\">Pulsar fournit 36 sous-systemes, 15 extensions officielles et une architecture securisee concue pour les industries reglementees. Chaque fonctionnalite est explicite, auditable et testee au niveau des frontieres.</p><section class=\"features-overview\"><h2>Sous-systemes principaux</h2><p>Le noyau de Pulsar inclut la gestion HTTP, le routage avec lookup O(1), un conteneur PSR-11 avec autowiring, un pipeline middleware PSR-15, la gestion de configuration avec DTOs types, la dispatching d'evenements, le cache (filesystem, Redis, Memcached, APCu), la validation, la gestion de formulaires, le rendu de vues avec templates sandboxes, l'internationalisation avec ICU MessageFormat, le mail avec abstraction de drivers, les notifications, le traitement de files d'attente, la planification et plus encore.</p><p>Chaque sous-systeme est cable dans le kernel via une classe de cablage dediee implementant <code>ServiceWiringInterface</code>. Cela signifie que chaque sous-systeme a un point d'enregistrement unique et auditable. Pas de scan, pas de decouverte magique.</p><h2>Securite de base</h2><p>La securite n'est pas une fonctionnalite dans Pulsar. C'est le minimum requis dont chaque application part.</p><ul><li><strong>Authentification</strong> -- SessionGuard pour le web, TokenGuard (Bearer) pour l'API. Hachage Argon2id. Regeneration de session sur changement de privilege.</li><li><strong>Chiffrement</strong> -- libsodium (XChaCha20-Poly1305) ou AES-256-GCM. Derivation de cle maitre pour les sous-cles.</li><li><strong>Protection CSRF</strong> -- Gestion automatique des tokens avec champ de formulaire et support d'en-tete.</li><li><strong>En-tetes de securite</strong> -- HSTS, CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy.</li><li><strong>Limitation de debit</strong> -- Limites par route avec fenetres configurables.</li><li><strong>Journalisation d'audit</strong> -- Entrees chainees par HMAC avec verification d'integrite cryptographique.</li></ul><h2>Comparaison d'approches</h2><table><thead><tr><th>Aspect</th><th>Base sur conventions</th><th>Base sur composants</th><th>Pulsar</th></tr></thead><tbody><tr><td>Definition de routes</td><td>Fichier ou annotation</td><td>Config YAML/XML/PHP</td><td>PHP explicite dans le boot</td></tr><tr><td>Binding de services</td><td>Auto-decouverte</td><td>Passes de compilation</td><td>Binding explicite dans le conteneur</td></tr><tr><td>Journalisation d'audit</td><td>Package requis</td><td>Bundle requis</td><td>Chaine HMAC integree</td></tr><tr><td>Conformite</td><td>Packages externes</td><td>Bundles externes</td><td>Packs de controle dans le noyau</td></tr><tr><td>Observabilite</td><td>Service externe</td><td>Bundle externe</td><td>Studio Console integre</td></tr></tbody></table></section>",
+          "meta_title": "Fonctionnalites -- Pulsar Framework",
+          "meta_description": "Decouvrez les fonctionnalites de Pulsar : 36 sous-systemes, controles de conformite, journalisation d'audit, console d'observabilite, extensions et securite."
+        },
+        "nl": {
+          "title": "Functies",
+          "slug_segment": "functies",
+          "path": "functies",
+          "body": "<h1>Gebouwd voor de systemen die er het meest toe doen</h1><p class=\"lead\">Pulsar biedt 36 kernsubsystemen, 15 officiele extensies en een beveiligingsgerichte architectuur ontworpen voor gereguleerde industrieen. Elke functie is expliciet, controleerbaar en getest op grensniveau.</p><h2>Kernsubsystemen</h2><p>De kern van Pulsar omvat HTTP-verwerking, routing met O(1) statische lookup, een PSR-11 container met autowiring, middleware-pipeline (PSR-15), configuratiebeheer met getypeerde DTO's, event dispatching, caching, validatie, formulierverwerking, view rendering, internationalisatie met ICU MessageFormat, mail, notificaties, wachtrijverwerking en meer.</p><h2>Beveiligingsbasis</h2><ul><li><strong>Authenticatie</strong> -- SessionGuard voor web, TokenGuard voor API. Argon2id wachtwoordhashing.</li><li><strong>Encryptie</strong> -- libsodium of AES-256-GCM.</li><li><strong>CSRF-bescherming</strong> -- Automatisch tokenbeheer.</li><li><strong>Beveiligingsheaders</strong> -- HSTS, CSP, X-Content-Type-Options, X-Frame-Options.</li><li><strong>Rate limiting</strong> -- Per-route limieten.</li><li><strong>Auditlogging</strong> -- HMAC-geketende vermeldingen met cryptografische integriteitsverificatie.</li></ul>",
+          "meta_title": "Functies -- Pulsar Framework",
+          "meta_description": "Ontdek de functies van Pulsar: 36 kernsubsystemen, compliance-controles, auditlogging, observabiliteit, extensies en beveiliging."
+        },
+        "de": {
+          "title": "Funktionen",
+          "slug_segment": "funktionen",
+          "path": "funktionen",
+          "body": "<h1>Gebaut fur die Systeme, die am meisten zahlen</h1><p class=\"lead\">Pulsar bietet 36 Kernsubsysteme, 15 offizielle Erweiterungen und eine sicherheitsorientierte Architektur fur regulierte Branchen. Jede Funktion ist explizit, auditierbar und auf Grenzebene getestet.</p><h2>Kernsubsysteme</h2><p>Der Kern von Pulsar umfasst HTTP-Verarbeitung, Routing mit O(1) statischem Lookup, einen PSR-11 Container mit Autowiring, Middleware-Pipeline (PSR-15), Konfigurationsmanagement mit typisierten DTOs, Event-Dispatching, Caching, Validierung, Formularverarbeitung, View-Rendering, Internationalisierung mit ICU MessageFormat, Mail, Benachrichtigungen, Warteschlangenverarbeitung und mehr.</p><h2>Sicherheitsbasis</h2><ul><li><strong>Authentifizierung</strong> -- SessionGuard fur Web, TokenGuard fur API. Argon2id Passwort-Hashing.</li><li><strong>Verschlusselung</strong> -- libsodium oder AES-256-GCM.</li><li><strong>CSRF-Schutz</strong> -- Automatische Token-Verwaltung.</li><li><strong>Sicherheitsheader</strong> -- HSTS, CSP, X-Content-Type-Options, X-Frame-Options.</li><li><strong>Rate Limiting</strong> -- Pro-Route-Limits.</li><li><strong>Audit-Logging</strong> -- HMAC-verkettete Eintrage mit kryptografischer Integritatsverifizierung.</li></ul>",
+          "meta_title": "Funktionen -- Pulsar Framework",
+          "meta_description": "Entdecken Sie die Funktionen von Pulsar: 36 Kernsubsysteme, Compliance-Kontrollen, Audit-Logging, Observability, Erweiterungen und Sicherheit."
+        }
+      }
+    },
+
+    {
+      "content_type": "page",
+      "status": "draft",
+      "author_id": "019cd31f-e597-7550-a825-11c2af83fae6",
+      "translations": {
+        "en": {
+          "title": "Why Pulsar",
+          "slug_segment": "why-pulsar",
+          "path": "why-pulsar",
+          "body": "<h1>Why choose Pulsar</h1><p class=\"lead\">Pulsar occupies a niche no other PHP framework explicitly claims: precision-engineered PHP for systems that cannot fail. It is not a general-purpose rapid development tool. It is not a component library you assemble yourself. It is a framework where every decision is deliberate, every behavior is auditable, and every boundary is enforced.</p><section class=\"positioning\"><h2>Positioning</h2><table class=\"comparison-table\"><thead><tr><th>Framework</th><th>Position</th><th>Strength</th><th>Trade-off</th></tr></thead><tbody><tr><td>Laravel</td><td>Developer happiness</td><td>Rapid development, large ecosystem, convention over configuration</td><td>Magic behaviors, implicit bindings, harder to audit</td></tr><tr><td>Symfony</td><td>Enterprise modular</td><td>Component-based, flexible, corporate adoption</td><td>Complex configuration, steep learning curve, compliance is external</td></tr><tr><td><strong>Pulsar</strong></td><td><strong>Precision-engineered</strong></td><td>Built-in compliance, audit logging, boundary enforcement, explicit APIs</td><td>Smaller ecosystem, opinionated, requires PHP 8.5+</td></tr></tbody></table></section><section class=\"who-for\"><h2>Who Pulsar is for</h2><div class=\"who-for__grid\"><div class=\"who-for__card who-for__card--yes\"><h3>Pulsar is the right choice if you are:</h3><ul><li>Building financial, healthcare, legal, or government applications where audit trails are legally required</li><li>Subject to PCI DSS, GDPR, NIS2, SOC 2, HIPAA, or ISO 27001 and need provable compliance</li><li>A CTO who needs to demonstrate to auditors that your architecture enforces security controls</li><li>A developer who prefers explicit code where every route, binding, and middleware is declared</li><li>Working on long-lived enterprise systems where maintainability matters more than time-to-first-prototype</li><li>Building systems where a security incident could result in regulatory fines, lawsuits, or loss of trust</li></ul></div><div class=\"who-for__card who-for__card--no\"><h3>Pulsar is not the right choice if you are:</h3><ul><li>Prototyping quickly where time-to-market matters more than auditability</li><li>Looking for a large ecosystem of community packages and starter kits</li><li>Preferring convention over configuration and implicit behavior</li><li>Building simple CRUD applications that don't require compliance controls</li><li>Working with a team unfamiliar with PHP 8.5 features (enums, fibers, readonly classes)</li></ul></div></div></section><section class=\"use-cases\"><h2>Use case scenarios</h2><div class=\"use-cases__grid\"><div class=\"use-cases__card\"><h3>Banking platform</h3><p>A payment processing platform needs PCI DSS compliance. Every API call must be logged with tamper-evident audit trails. Transaction endpoints need sub-200ms response times with enforced budgets. The platform handles sensitive cardholder data that must be encrypted at rest with key rotation.</p><p><strong>Pulsar provides:</strong> Banking control pack with PCI DSS Requirement 10 audit trails, Argon2id password hashing, libsodium encryption with key derivation, performance budgets enforced in CI, rate limiting on financial endpoints, session fingerprinting, and CSRF protection on every mutation.</p></div><div class=\"use-cases__card\"><h3>Healthcare portal</h3><p>A patient portal manages Protected Health Information (PHI). HIPAA requires access controls, audit logging, encryption, and breach notification capabilities. Every access to patient data must be logged with who accessed what, when, and why.</p><p><strong>Pulsar provides:</strong> Healthcare control pack with HIPAA-aware audit logging, encrypted PHI storage via libsodium, role-based access control with minimum necessary access patterns, session timeout policies, and breach notification workflow templates.</p></div><div class=\"use-cases__card\"><h3>Legal document management</h3><p>A law firm's document management system handles privileged client communications. Documents need integrity verification, access audit trails, and eIDAS-compatible timestamping. Every document access must be traceable for professional privilege compliance.</p><p><strong>Pulsar provides:</strong> Legal control pack with HMAC chain integrity verification, role-based access to case files, eIDAS-compatible audit timestamping, document versioning with immutable history, and data processing agreement templates.</p></div></div></section><section class=\"faq\"><h2>Frequently asked questions</h2><div class=\"faq__list\"><div class=\"faq__item\"><h3>Is Pulsar production-ready?</h3><p>Pulsar is in release candidate phase (1.0.0-rc.11). The API is stable and all 36 core subsystems are tested with 70%+ code coverage, PHPStan level max, and Psalm level 1 with zero errors. The 1.0.0 stable release is planned for 2026.</p></div><div class=\"faq__item\"><h3>Can I use Pulsar without the compliance features?</h3><p>Yes. Control packs are optional. The minimal preset creates a lightweight application without compliance middleware. You can add control packs later as your requirements evolve.</p></div><div class=\"faq__item\"><h3>How does Pulsar compare to Laravel for a standard web application?</h3><p>For standard CRUD applications without compliance requirements, Laravel is a faster path to production. Pulsar shines when you need provable compliance, tamper-evident audit trails, boundary enforcement, or when your application will be subject to regulatory audits.</p></div><div class=\"faq__item\"><h3>Does Pulsar support PHP versions below 8.5?</h3><p>No. Pulsar requires PHP 8.5+ and uses native types, enums, fibers, readonly classes, and other modern PHP features. This is a deliberate decision to avoid backward-compatibility complexity and leverage the full power of modern PHP.</p></div><div class=\"faq__item\"><h3>What database does Pulsar support?</h3><p>Pulsar supports PostgreSQL (recommended), MySQL/MariaDB, SQLite, and SQL Server. The framework uses UUIDv7 primary keys with the native UUID type on PostgreSQL. All queries are parameterized. The ORM extension provides migrations, query builder, and relationships.</p></div><div class=\"faq__item\"><h3>Can I contribute to Pulsar?</h3><p>Yes. Pulsar is open source under the Apache 2.0 license. See the <a href=\"/docs/contributing/code-style\">contributing guide</a> for code style, testing requirements, and the CLA process.</p></div></div></section>",
+          "meta_title": "Why Pulsar -- comparison and positioning for evaluators",
+          "meta_description": "Why choose Pulsar over Laravel or Symfony. Built for regulated industries with explicit architecture, tamper-evident audit logging, compliance by design, and enforced boundaries."
+        },
+        "fr": {
+          "title": "Pourquoi Pulsar",
+          "slug_segment": "pourquoi-pulsar",
+          "path": "pourquoi-pulsar",
+          "body": "<h1>Pourquoi choisir Pulsar</h1><p class=\"lead\">Pulsar occupe un creneau qu'aucun autre framework PHP ne revendique explicitement : du PHP de precision pour les systemes qui ne peuvent pas echouer. Ce n'est pas un outil de developpement rapide generaliste. Ce n'est pas une bibliotheque de composants a assembler. C'est un framework ou chaque decision est deliberee, chaque comportement est auditable et chaque frontiere est appliquee.</p><section class=\"positioning\"><h2>Positionnement</h2><table class=\"comparison-table\"><thead><tr><th>Framework</th><th>Position</th><th>Force</th><th>Compromis</th></tr></thead><tbody><tr><td>Laravel</td><td>Bonheur du developpeur</td><td>Developpement rapide, grand ecosysteme, convention plutot que configuration</td><td>Comportements magiques, bindings implicites, plus difficile a auditer</td></tr><tr><td>Symfony</td><td>Modulaire entreprise</td><td>Base sur composants, flexible, adoption corporate</td><td>Configuration complexe, courbe d'apprentissage raide, conformite externe</td></tr><tr><td><strong>Pulsar</strong></td><td><strong>Precision</strong></td><td>Conformite integree, journalisation d'audit, application des frontieres, APIs explicites</td><td>Ecosysteme plus petit, opiniatre, necessite PHP 8.5+</td></tr></tbody></table></section><section class=\"who-for\"><h2>A qui s'adresse Pulsar</h2><div class=\"who-for__grid\"><div class=\"who-for__card who-for__card--yes\"><h3>Pulsar est le bon choix si vous :</h3><ul><li>Developpez des applications financieres, de sante, juridiques ou gouvernementales ou les pistes d'audit sont legalement requises</li><li>Etes soumis a PCI DSS, RGPD, NIS2, SOC 2, HIPAA ou ISO 27001 et avez besoin de conformite prouvable</li><li>Etes CTO et devez demontrer aux auditeurs que votre architecture applique les controles de securite</li><li>Preferez le code explicite ou chaque route, binding et middleware est declare</li><li>Travaillez sur des systemes d'entreprise a long terme ou la maintenabilite compte plus que le time-to-first-prototype</li></ul></div><div class=\"who-for__card who-for__card--no\"><h3>Pulsar n'est pas le bon choix si vous :</h3><ul><li>Prototypez rapidement ou le time-to-market compte plus que l'auditabilite</li><li>Cherchez un large ecosysteme de packages communautaires et de starter kits</li><li>Preferez la convention a la configuration et les comportements implicites</li><li>Construisez des applications CRUD simples sans exigences de conformite</li></ul></div></div></section><section class=\"faq\"><h2>Questions frequentes</h2><div class=\"faq__list\"><div class=\"faq__item\"><h3>Pulsar est-il pret pour la production ?</h3><p>Pulsar est en phase de release candidate (1.0.0-rc.11). L'API est stable et les 36 sous-systemes sont testes avec 70%+ de couverture de code, PHPStan level max, et Psalm level 1 avec zero erreurs.</p></div><div class=\"faq__item\"><h3>Puis-je utiliser Pulsar sans les fonctionnalites de conformite ?</h3><p>Oui. Les packs de controle sont optionnels. Le preset minimal cree une application legere sans middleware de conformite.</p></div><div class=\"faq__item\"><h3>Quelle base de donnees Pulsar supporte-t-il ?</h3><p>PostgreSQL (recommande), MySQL/MariaDB, SQLite et SQL Server. Le framework utilise des cles primaires UUIDv7 avec le type UUID natif sur PostgreSQL.</p></div></div></section>",
+          "meta_title": "Pourquoi Pulsar -- comparaison et positionnement",
+          "meta_description": "Pourquoi choisir Pulsar plutot que Laravel ou Symfony. Concu pour les industries reglementees avec architecture explicite, journalisation d'audit inviolable et conformite par conception."
+        },
+        "nl": {
+          "title": "Waarom Pulsar",
+          "slug_segment": "waarom-pulsar",
+          "path": "waarom-pulsar",
+          "body": "<h1>Waarom Pulsar kiezen</h1><p class=\"lead\">Pulsar vult een niche die geen ander PHP framework expliciet claimt: precisie-PHP voor systemen die niet mogen falen.</p><h2>Positionering</h2><table class=\"comparison-table\"><thead><tr><th>Framework</th><th>Positie</th><th>Sterkte</th><th>Compromis</th></tr></thead><tbody><tr><td>Laravel</td><td>Ontwikkelaarsgeluk</td><td>Snelle ontwikkeling, groot ecosysteem</td><td>Magisch gedrag, impliciet, moeilijker te auditen</td></tr><tr><td>Symfony</td><td>Enterprise modulair</td><td>Component-gebaseerd, flexibel</td><td>Complexe configuratie, compliance extern</td></tr><tr><td><strong>Pulsar</strong></td><td><strong>Precisie</strong></td><td>Ingebouwde compliance, auditlogging, grenshandhaving</td><td>Kleiner ecosysteem, vereist PHP 8.5+</td></tr></tbody></table><h2>Voor wie is Pulsar</h2><ul><li>Teams die financiele, gezondheids- of juridische toepassingen bouwen</li><li>Organisaties onderworpen aan PCI DSS, AVG, NIS2, SOC 2 of HIPAA</li><li>CTO's die aantoonbare compliance nodig hebben</li><li>Ontwikkelaars die expliciet code verkiezen boven conventie-gebaseerde magie</li></ul>",
+          "meta_title": "Waarom Pulsar -- vergelijking en positionering",
+          "meta_description": "Waarom Pulsar kiezen boven Laravel of Symfony. Gebouwd voor gereguleerde industrieen."
+        },
+        "de": {
+          "title": "Warum Pulsar",
+          "slug_segment": "warum-pulsar",
+          "path": "warum-pulsar",
+          "body": "<h1>Warum Pulsar wahlen</h1><p class=\"lead\">Pulsar fullt eine Nische, die kein anderes PHP Framework explizit beansprucht: Prazisions-PHP fur Systeme, die nicht versagen durfen.</p><h2>Positionierung</h2><table class=\"comparison-table\"><thead><tr><th>Framework</th><th>Position</th><th>Starke</th><th>Kompromiss</th></tr></thead><tbody><tr><td>Laravel</td><td>Entwicklergluck</td><td>Schnelle Entwicklung, grosses Okosystem</td><td>Magisches Verhalten, implizit, schwerer zu auditen</td></tr><tr><td>Symfony</td><td>Enterprise modular</td><td>Komponentenbasiert, flexibel</td><td>Komplexe Konfiguration, Compliance extern</td></tr><tr><td><strong>Pulsar</strong></td><td><strong>Prazision</strong></td><td>Eingebaute Compliance, Audit-Logging, Grenzendurchsetzung</td><td>Kleineres Okosystem, erfordert PHP 8.5+</td></tr></tbody></table><h2>Fur wen ist Pulsar</h2><ul><li>Teams, die Finanz-, Gesundheits- oder Rechtsanwendungen entwickeln</li><li>Organisationen, die PCI DSS, DSGVO, NIS2, SOC 2 oder HIPAA unterliegen</li><li>CTOs, die nachweisbare Compliance benotigen</li><li>Entwickler, die expliziten Code gegenuber konventionsbasierter Magie bevorzugen</li></ul>",
+          "meta_title": "Warum Pulsar -- Vergleich und Positionierung",
+          "meta_description": "Warum Pulsar statt Laravel oder Symfony. Gebaut fur regulierte Branchen."
+        }
+      }
+    },
+
+    {
+      "content_type": "page",
+      "status": "draft",
+      "author_id": "019cd31f-e597-7550-a825-11c2af83fae6",
+      "translations": {
+        "en": {
+          "title": "About",
+          "slug_segment": "about",
+          "path": "about",
+          "body": "<h1>About Pulsar</h1><p class=\"lead\">Pulsar is a PHP 8.5+ HMVC framework engineered for mission-critical, regulated environments. It was born from the conviction that PHP deserves a framework where every decision is deliberate, every API is explicit, and every action is auditable.</p><section class=\"origin\"><h2>Origin story</h2><p>Pulsar began as a response to a recurring problem: building PHP applications for regulated industries (banking, healthcare, legal) with existing frameworks meant bolting compliance onto architectures that were never designed for it. Security was an afterthought. Audit logging was a package you installed. Boundary enforcement was a convention you hoped your team would follow.</p><p>The question was: what if compliance, security, and auditability were architectural decisions from day one? What if the framework itself enforced boundaries instead of relying on developer discipline? What if every action was logged in a tamper-evident chain by default?</p><p>Pulsar is the answer to those questions.</p></section><section class=\"principles\"><h2>Core principles</h2><div class=\"principles__grid\"><div class=\"principles__card\"><h3>1. Explicit over magic</h3><p>No hidden behavior. Every route is declared in code, not inferred from directory structure. Every service binding is registered in a container, not auto-discovered by scanning. Every middleware is listed explicitly on a route, not applied by convention. When something goes wrong, the stack trace shows exactly what happened and why, because there is no magic to hide behind.</p></div><div class=\"principles__card\"><h3>2. Security as baseline</h3><p>OWASP Top 10 mitigated by default, not as an afterthought. Argon2id passwords, libsodium encryption, HMAC-chained audit logs, session fingerprinting, CSRF protection, CSP headers, rate limiting -- all configured out of the box. Security is the floor, not the ceiling.</p></div><div class=\"principles__card\"><h3>3. Compliance by design</h3><p>Regulatory compliance controls are architectural decisions, not plugins you install after the fact. Control packs for PCI DSS, GDPR, NIS2, SOC 2, ISO 27001, and healthcare provide pre-configured middleware, audit policies, and compliance documentation. When an auditor asks \"how does your system enforce X?\", the answer is in the architecture, not in a README.</p></div><div class=\"principles__card\"><h3>4. Observable by nature</h3><p>Built-in metrics, tracing, and audit logging from day one. Studio Console provides real-time observability without external services. When you need to integrate with Datadog or Grafana, OpenTelemetry export is one extension away. You should never be surprised by what your application is doing.</p></div><div class=\"principles__card\"><h3>5. Extension-first</h3><p>Every capability beyond the core is an extension with a manifest, lifecycle hooks, dependency resolution, and trust tiers. This isn't a philosophical statement -- it's enforced by the architecture. Extensions cannot access internal namespaces of other extensions. The loader validates compatibility and resolves dependencies before any code runs.</p></div></div></section><section class=\"philosophy\"><h2>Architecture philosophy</h2><p>Pulsar is built on a few non-negotiable architectural principles:</p><ul><li><strong>HMVC boundaries are real boundaries.</strong> Modules have internal namespaces that are enforced in CI. A module's <code>Internal\\</code> namespace cannot be accessed from outside. This is verified by Deptrac and custom boundary checks on every commit.</li><li><strong>Configuration is typed.</strong> Every config file produces a DTO with defined types and validated defaults. No more \"was that key a string or an array?\" No more runtime config errors in production.</li><li><strong>The container resolves, it doesn't discover.</strong> Services are explicitly bound. The container resolves dependencies via constructor reflection and cached hints, but it never scans directories to find services. You always know what is registered and why.</li><li><strong>Middleware is a pipeline, not a filter chain.</strong> PSR-15 middleware in onion order. Global middleware runs on every request. Route middleware is declared per-route. No \"middleware groups\" that apply magic based on naming conventions.</li><li><strong>Extensions are sandboxed.</strong> Trust tiers (core, verified, community, untrusted) determine what capabilities an extension has. An untrusted extension cannot access encryption keys or write to audit logs. This is enforced at the container level.</li></ul></section><section class=\"governance\"><h2>Governance</h2><p>Pulsar is maintained by its creator, Lenny Obez, with contributions from the community. The project follows a benevolent dictator model: the maintainer has final say on architectural decisions, but all contributions are reviewed through pull requests with the same standards.</p><p>The project uses the Apache 2.0 license, which allows commercial use, modification, and distribution. A Contributor License Agreement (CLA) is required for all contributions to ensure clean intellectual property.</p></section>",
+          "meta_title": "About -- Pulsar Framework",
+          "meta_description": "The story behind Pulsar. A PHP 8.5+ HMVC framework engineered for mission-critical applications with explicit architecture, compliance by design, and tamper-evident audit logging."
+        },
+        "fr": {
+          "title": "A propos",
+          "slug_segment": "a-propos",
+          "path": "a-propos",
+          "body": "<h1>A propos de Pulsar</h1><p class=\"lead\">Pulsar est un framework PHP 8.5+ HMVC concu pour les environnements critiques et reglementes. Il est ne de la conviction que PHP merite un framework ou chaque decision est deliberee, chaque API est explicite et chaque action est auditable.</p><section class=\"origin\"><h2>Origine</h2><p>Pulsar est ne d'un probleme recurrent : construire des applications PHP pour des industries reglementees (banque, sante, juridique) avec les frameworks existants signifiait greffer la conformite sur des architectures qui n'etaient jamais concues pour cela. La securite etait un ajout. La journalisation d'audit etait un package a installer. L'application des frontieres etait une convention qu'on esperait que l'equipe suive.</p><p>La question etait : et si la conformite, la securite et l'auditabilite etaient des decisions architecturales des le premier jour ? Pulsar est la reponse.</p></section><section class=\"principles\"><h2>Principes fondamentaux</h2><div class=\"principles__grid\"><div class=\"principles__card\"><h3>1. Explicite plutot que magique</h3><p>Aucun comportement cache. Chaque route est declaree dans le code. Chaque binding est enregistre dans un conteneur. Chaque middleware est liste explicitement sur une route.</p></div><div class=\"principles__card\"><h3>2. La securite comme minimum requis</h3><p>OWASP Top 10 mitigue par defaut. Argon2id, libsodium, HMAC audit logs, empreinte de session, CSRF, CSP, limitation de debit -- tout configure par defaut.</p></div><div class=\"principles__card\"><h3>3. Conformite par conception</h3><p>Les controles de conformite reglementaire sont des decisions architecturales, pas des plugins. Packs de controle pour PCI DSS, RGPD, NIS2, SOC 2, ISO 27001 et sante inclus.</p></div><div class=\"principles__card\"><h3>4. Observable par nature</h3><p>Metriques, tracing et journalisation d'audit integres des le premier jour. Studio Console fournit l'observabilite en temps reel sans services externes.</p></div><div class=\"principles__card\"><h3>5. Extensions d'abord</h3><p>Chaque capacite au-dela du noyau est une extension avec un manifeste, un cycle de vie, une resolution de dependances et des niveaux de confiance.</p></div></div></section><section class=\"governance\"><h2>Gouvernance</h2><p>Pulsar est maintenu par son createur, Lenny Obez, avec les contributions de la communaute. Le projet utilise la licence Apache 2.0 et requiert un CLA pour toutes les contributions.</p></section>",
+          "meta_title": "A propos -- Pulsar Framework",
+          "meta_description": "L'histoire de Pulsar. Un framework PHP 8.5+ HMVC concu pour les applications critiques avec une architecture explicite et une conformite par conception."
+        },
+        "nl": {
+          "title": "Over ons",
+          "slug_segment": "over-ons",
+          "path": "over-ons",
+          "body": "<h1>Over Pulsar</h1><p class=\"lead\">Pulsar is een PHP 8.5+ HMVC framework ontworpen voor bedrijfskritische, gereguleerde omgevingen.</p><h2>Oorsprong</h2><p>Pulsar ontstond als antwoord op een terugkerend probleem: PHP-applicaties bouwen voor gereguleerde industrieen met bestaande frameworks betekende compliance vastbouwen op architecturen die daar nooit voor ontworpen waren.</p><h2>Kernprincipes</h2><ol><li><strong>Expliciet boven magie</strong> -- Geen verborgen gedrag. Elke route wordt gedeclareerd in code.</li><li><strong>Beveiliging als basis</strong> -- OWASP Top 10 standaard gemitigeerd.</li><li><strong>Compliance by design</strong> -- Regelgevende controles zijn architecturale beslissingen.</li><li><strong>Observeerbaar van nature</strong> -- Ingebouwde metrics, tracing en auditlogging.</li><li><strong>Extensies eerst</strong> -- Elke capaciteit buiten de kern is een extensie met manifest en lifecycle.</li></ol>",
+          "meta_title": "Over ons -- Pulsar Framework",
+          "meta_description": "Het verhaal achter Pulsar."
+        },
+        "de": {
+          "title": "Uber uns",
+          "slug_segment": "ueber-uns",
+          "path": "ueber-uns",
+          "body": "<h1>Uber Pulsar</h1><p class=\"lead\">Pulsar ist ein PHP 8.5+ HMVC Framework fur unternehmenskritische, regulierte Umgebungen.</p><h2>Ursprung</h2><p>Pulsar entstand als Antwort auf ein wiederkehrendes Problem: PHP-Anwendungen fur regulierte Branchen mit bestehenden Frameworks zu bauen bedeutete, Compliance auf Architekturen aufzupfropfen, die nie dafur konzipiert waren.</p><h2>Kernprinzipien</h2><ol><li><strong>Explizit statt magisch</strong> -- Kein verstecktes Verhalten. Jede Route wird in Code deklariert.</li><li><strong>Sicherheit als Basis</strong> -- OWASP Top 10 standardmassig mitigiert.</li><li><strong>Compliance by Design</strong> -- Regulatorische Kontrollen sind architektonische Entscheidungen.</li><li><strong>Observability von Natur aus</strong> -- Integrierte Metriken, Tracing und Audit-Logging.</li><li><strong>Erweiterungen zuerst</strong> -- Jede Fahigkeit uber den Kern hinaus ist eine Erweiterung.</li></ol>",
+          "meta_title": "Uber uns -- Pulsar Framework",
+          "meta_description": "Die Geschichte hinter Pulsar."
+        }
+      }
+    },
+
+    {
+      "content_type": "page",
+      "status": "draft",
+      "author_id": "019cd31f-e597-7550-a825-11c2af83fae6",
+      "translations": {
+        "en": {
+          "title": "Privacy policy",
+          "slug_segment": "privacy",
+          "path": "legal/privacy",
+          "body": "<h1>Privacy policy</h1><p><strong>Last updated:</strong> March 2026</p><p>This privacy policy explains how pulsar-framework.com collects, uses, and protects your personal data in compliance with the General Data Protection Regulation (GDPR) and Belgian data protection law.</p><h2>1. Data controller</h2><p>Lenny Obez, operating pulsar-framework.com from Belgium.<br>Contact: <a href=\"mailto:contact@pulsar-framework.com\">contact@pulsar-framework.com</a></p><h2>2. Data we collect</h2><h3>2.1 Account data</h3><p>When you register for an account, we collect:</p><ul><li><strong>Email address</strong> -- Used for authentication, email verification, password resets, and optional notifications</li><li><strong>Username</strong> -- Displayed publicly on forum posts and your profile</li><li><strong>Display name</strong> -- Optional, displayed instead of username if provided</li><li><strong>Password</strong> -- Hashed with Argon2id before storage. We never store or have access to your plaintext password</li></ul><h3>2.2 Forum data</h3><p>When you participate in the forum, the following data is stored and publicly visible:</p><ul><li>Threads and replies you create</li><li>Votes you cast (aggregated only, not individually visible)</li><li>Your reputation score and badges</li><li>Your profile information (username, avatar, bio)</li></ul><h3>2.3 Technical data</h3><p>For security and abuse prevention, we log:</p><ul><li><strong>IP addresses</strong> -- Used for rate limiting, abuse detection, and session validation</li><li><strong>User agent strings</strong> -- Used for session fingerprinting to detect session hijacking</li><li><strong>Request timestamps</strong> -- Used for security monitoring and audit logging</li></ul><p>These security logs are retained for 90 days and then permanently deleted.</p><h3>2.4 Newsletter data</h3><p>If you subscribe to our newsletter, we collect your email address and preferred language. Subscription is double opt-in: you must confirm your subscription via email before receiving any newsletters.</p><h3>2.5 OAuth data</h3><p>If you log in via GitHub OAuth, we receive your GitHub username, email address, and profile URL. We store a hashed reference to your GitHub identity to link your accounts. We do not access your repositories, code, or other GitHub data.</p><h2>3. Cookies</h2><p>We use only essential and functional cookies. No third-party tracking cookies are used.</p><table><thead><tr><th>Cookie</th><th>Purpose</th><th>Duration</th><th>Type</th></tr></thead><tbody><tr><td><code>PULSAR_SESSION</code></td><td>Session management and authentication. Encrypted.</td><td>2 hours (rolling)</td><td>Strictly necessary</td></tr><tr><td><code>theme</code></td><td>Dark/light mode preference</td><td>1 year</td><td>Functional</td></tr><tr><td><code>locale</code></td><td>Language preference</td><td>1 year</td><td>Functional</td></tr></tbody></table><p>See our <a href=\"/legal/cookies\">cookie policy</a> for full details.</p><h2>4. Legal basis for processing (GDPR Article 6)</h2><table><thead><tr><th>Processing activity</th><th>Legal basis</th></tr></thead><tbody><tr><td>Account creation and authentication</td><td>Contract (Art. 6(1)(b))</td></tr><tr><td>Forum participation</td><td>Contract (Art. 6(1)(b))</td></tr><tr><td>Security logging and abuse prevention</td><td>Legitimate interest (Art. 6(1)(f))</td></tr><tr><td>Newsletter subscription</td><td>Consent (Art. 6(1)(a))</td></tr><tr><td>Session cookie</td><td>Strictly necessary (exempt)</td></tr><tr><td>Preference cookies</td><td>Legitimate interest (Art. 6(1)(f))</td></tr></tbody></table><h2>5. Data retention</h2><table><thead><tr><th>Data type</th><th>Retention period</th></tr></thead><tbody><tr><td>Account data</td><td>Until account deletion</td></tr><tr><td>Forum content (threads, replies)</td><td>Indefinitely (public contribution)</td></tr><tr><td>Security logs (IP, user agent)</td><td>90 days</td></tr><tr><td>Audit logs</td><td>1 year</td></tr><tr><td>Newsletter subscription</td><td>Until unsubscription</td></tr><tr><td>Password reset tokens</td><td>1 hour (auto-expired)</td></tr><tr><td>Email verification tokens</td><td>24 hours (auto-expired)</td></tr></tbody></table><h2>6. Your rights under GDPR</h2><p>You have the following rights regarding your personal data:</p><ul><li><strong>Right of access</strong> (Art. 15) -- Request a copy of your personal data</li><li><strong>Right to rectification</strong> (Art. 16) -- Correct inaccurate personal data</li><li><strong>Right to erasure</strong> (Art. 17) -- Request deletion of your personal data</li><li><strong>Right to restrict processing</strong> (Art. 18) -- Limit how we process your data</li><li><strong>Right to data portability</strong> (Art. 20) -- Receive your data in a machine-readable format</li><li><strong>Right to object</strong> (Art. 21) -- Object to processing based on legitimate interest</li><li><strong>Right to withdraw consent</strong> (Art. 7(3)) -- Withdraw newsletter consent at any time</li></ul><p>To exercise any of these rights, contact <a href=\"mailto:contact@pulsar-framework.com\">contact@pulsar-framework.com</a>. We will respond within 30 days.</p><h2>7. Third-party services</h2><table><thead><tr><th>Service</th><th>Purpose</th><th>Data shared</th><th>Location</th></tr></thead><tbody><tr><td>Mailgun</td><td>Email delivery (transactional and newsletter)</td><td>Email address, email content</td><td>EU (with US processing under SCCs)</td></tr><tr><td>GitHub</td><td>OAuth login</td><td>GitHub user ID, email</td><td>US (under SCCs)</td></tr><tr><td>AWS CloudFront</td><td>CDN for static assets</td><td>IP address (access logs)</td><td>EU (Paris, eu-west-3)</td></tr></tbody></table><h2>8. International data transfers</h2><p>Our server is located in Paris, France (AWS eu-west-3). Some third-party services may process data in the United States under Standard Contractual Clauses (SCCs) as approved by the European Commission.</p><h2>9. Data security</h2><p>We implement the following security measures:</p><ul><li>All data transmitted over TLS 1.3 (HSTS preload enabled)</li><li>Passwords hashed with Argon2id</li><li>Sensitive data encrypted with libsodium (XChaCha20-Poly1305)</li><li>Session cookies are encrypted, HttpOnly, Secure, and SameSite</li><li>CSRF protection on all state-changing requests</li><li>Rate limiting on authentication endpoints</li><li>HMAC-chained audit logs for tamper detection</li></ul><h2>10. Children's privacy</h2><p>This website is not directed at children under 16. We do not knowingly collect personal data from children. If you believe a child has provided us with personal data, contact us to request deletion.</p><h2>11. Changes to this policy</h2><p>We will notify registered users of material changes via email. The \"last updated\" date at the top of this page indicates the most recent revision.</p><h2>12. Supervisory authority</h2><p>If you are not satisfied with our response to a privacy concern, you have the right to lodge a complaint with the Belgian Data Protection Authority (Autorite de protection des donnees / Gegevensbeschermingsautoriteit) at <a href=\"https://www.dataprotectionauthority.be\" rel=\"noopener\" target=\"_blank\">www.dataprotectionauthority.be</a>.</p>",
+          "meta_title": "Privacy policy -- Pulsar Framework",
+          "meta_description": "Privacy policy for pulsar-framework.com. How we collect, use, and protect your data in compliance with GDPR and Belgian data protection law."
+        },
+        "fr": {
+          "title": "Politique de confidentialite",
+          "slug_segment": "confidentialite",
+          "path": "legal/confidentialite",
+          "body": "<h1>Politique de confidentialite</h1><p><strong>Derniere mise a jour :</strong> mars 2026</p><p>Cette politique de confidentialite explique comment pulsar-framework.com collecte, utilise et protege vos donnees personnelles conformement au Reglement General sur la Protection des Donnees (RGPD) et au droit belge de la protection des donnees.</p><h2>1. Responsable du traitement</h2><p>Lenny Obez, exploitant pulsar-framework.com depuis la Belgique.<br>Contact : <a href=\"mailto:contact@pulsar-framework.com\">contact@pulsar-framework.com</a></p><h2>2. Donnees collectees</h2><h3>2.1 Donnees de compte</h3><p>Lors de votre inscription, nous collectons :</p><ul><li><strong>Adresse e-mail</strong> -- Authentification, verification, reinitialisation de mot de passe, notifications</li><li><strong>Nom d'utilisateur</strong> -- Affiche publiquement sur les publications du forum</li><li><strong>Nom d'affichage</strong> -- Optionnel, affiche a la place du nom d'utilisateur</li><li><strong>Mot de passe</strong> -- Hache avec Argon2id avant stockage. Nous n'avons jamais acces a votre mot de passe en clair</li></ul><h3>2.2 Donnees du forum</h3><p>Les publications, reponses et votes sont stockes et visibles publiquement sous votre nom d'utilisateur.</p><h3>2.3 Donnees techniques</h3><p>Pour la securite et la prevention des abus, nous enregistrons les adresses IP, les agents utilisateurs et les horodatages des requetes. Conservation : 90 jours.</p><h3>2.4 Donnees newsletter</h3><p>Abonnement en double opt-in. Nous collectons votre adresse e-mail et votre langue preferee.</p><h2>3. Base juridique (Article 6 RGPD)</h2><table><thead><tr><th>Activite</th><th>Base juridique</th></tr></thead><tbody><tr><td>Creation de compte et authentification</td><td>Contrat (Art. 6(1)(b))</td></tr><tr><td>Participation au forum</td><td>Contrat (Art. 6(1)(b))</td></tr><tr><td>Journalisation de securite</td><td>Interet legitime (Art. 6(1)(f))</td></tr><tr><td>Newsletter</td><td>Consentement (Art. 6(1)(a))</td></tr></tbody></table><h2>4. Conservation des donnees</h2><table><thead><tr><th>Type</th><th>Duree</th></tr></thead><tbody><tr><td>Compte</td><td>Jusqu'a suppression du compte</td></tr><tr><td>Contenu du forum</td><td>Indefiniment (contribution publique)</td></tr><tr><td>Journaux de securite</td><td>90 jours</td></tr><tr><td>Newsletter</td><td>Jusqu'au desabonnement</td></tr></tbody></table><h2>5. Vos droits</h2><p>Conformement au RGPD, vous disposez des droits d'acces, rectification, effacement, limitation du traitement, portabilite et opposition. Contactez <a href=\"mailto:contact@pulsar-framework.com\">contact@pulsar-framework.com</a> pour exercer ces droits. Reponse sous 30 jours.</p><h2>6. Sous-traitants</h2><table><thead><tr><th>Service</th><th>Objet</th><th>Localisation</th></tr></thead><tbody><tr><td>Mailgun</td><td>Envoi d'e-mails</td><td>UE (traitement US sous CCT)</td></tr><tr><td>GitHub</td><td>Connexion OAuth</td><td>US (sous CCT)</td></tr><tr><td>AWS CloudFront</td><td>CDN</td><td>UE (Paris)</td></tr></tbody></table><h2>7. Autorite de controle</h2><p>Autorite de protection des donnees (APD) : <a href=\"https://www.dataprotectionauthority.be\" rel=\"noopener\" target=\"_blank\">www.dataprotectionauthority.be</a></p>",
+          "meta_title": "Politique de confidentialite -- Pulsar Framework",
+          "meta_description": "Politique de confidentialite de pulsar-framework.com. Conforme au RGPD et au droit belge de la protection des donnees."
+        },
+        "nl": {
+          "title": "Privacybeleid",
+          "slug_segment": "privacy",
+          "path": "legal/privacy",
+          "body": "<h1>Privacybeleid</h1><p><strong>Laatst bijgewerkt:</strong> maart 2026</p><p>Dit privacybeleid legt uit hoe pulsar-framework.com uw persoonsgegevens verzamelt, gebruikt en beschermt conform de AVG en de Belgische gegevensbeschermingswet.</p><h2>1. Verwerkingsverantwoordelijke</h2><p>Lenny Obez, exploitant van pulsar-framework.com vanuit Belgie.<br>Contact: <a href=\"mailto:contact@pulsar-framework.com\">contact@pulsar-framework.com</a></p><h2>2. Verzamelde gegevens</h2><ul><li><strong>Accountgegevens</strong> -- E-mailadres, gebruikersnaam, weergavenaam, wachtwoord (gehasht met Argon2id)</li><li><strong>Forumgegevens</strong> -- Berichten, antwoorden, stemmen (publiek zichtbaar)</li><li><strong>Technische gegevens</strong> -- IP-adressen, user agents, tijdstempels (90 dagen bewaard)</li><li><strong>Nieuwsbrief</strong> -- E-mailadres en taalvoorkeur (dubbele opt-in)</li></ul><h2>3. Uw rechten</h2><p>Onder de AVG heeft u recht op inzage, rectificatie, wissing, beperking, overdraagbaarheid en bezwaar. Contact: <a href=\"mailto:contact@pulsar-framework.com\">contact@pulsar-framework.com</a>. Antwoord binnen 30 dagen.</p><h2>4. Toezichthoudende autoriteit</h2><p>Gegevensbeschermingsautoriteit (GBA): <a href=\"https://www.gegevensbeschermingsautoriteit.be\" rel=\"noopener\" target=\"_blank\">www.gegevensbeschermingsautoriteit.be</a></p>",
+          "meta_title": "Privacybeleid -- Pulsar Framework",
+          "meta_description": "Privacybeleid van pulsar-framework.com. AVG-conform."
+        },
+        "de": {
+          "title": "Datenschutzerklarung",
+          "slug_segment": "datenschutz",
+          "path": "legal/datenschutz",
+          "body": "<h1>Datenschutzerklarung</h1><p><strong>Zuletzt aktualisiert:</strong> Marz 2026</p><p>Diese Datenschutzerklarung erlautert, wie pulsar-framework.com Ihre personenbezogenen Daten gemaess der DSGVO und dem belgischen Datenschutzrecht erhebt, nutzt und schutzt.</p><h2>1. Verantwortlicher</h2><p>Lenny Obez, Betreiber von pulsar-framework.com aus Belgien.<br>Kontakt: <a href=\"mailto:contact@pulsar-framework.com\">contact@pulsar-framework.com</a></p><h2>2. Erhobene Daten</h2><ul><li><strong>Kontodaten</strong> -- E-Mail-Adresse, Benutzername, Anzeigename, Passwort (mit Argon2id gehasht)</li><li><strong>Forendaten</strong> -- Beitrage, Antworten, Abstimmungen (offentlich sichtbar)</li><li><strong>Technische Daten</strong> -- IP-Adressen, User Agents, Zeitstempel (90 Tage aufbewahrt)</li><li><strong>Newsletter</strong> -- E-Mail-Adresse und Sprachpraferenz (Double Opt-in)</li></ul><h2>3. Ihre Rechte</h2><p>Gemaess DSGVO haben Sie Recht auf Auskunft, Berichtigung, Loschung, Einschrankung, Datenubertragbarkeit und Widerspruch. Kontakt: <a href=\"mailto:contact@pulsar-framework.com\">contact@pulsar-framework.com</a>. Antwort innerhalb von 30 Tagen.</p><h2>4. Aufsichtsbehorde</h2><p>Belgische Datenschutzbehorde: <a href=\"https://www.dataprotectionauthority.be\" rel=\"noopener\" target=\"_blank\">www.dataprotectionauthority.be</a></p>",
+          "meta_title": "Datenschutzerklarung -- Pulsar Framework",
+          "meta_description": "Datenschutzerklarung von pulsar-framework.com. DSGVO-konform."
+        }
+      }
+    },
+
+    {
+      "content_type": "page",
+      "status": "draft",
+      "author_id": "019cd31f-e597-7550-a825-11c2af83fae6",
+      "translations": {
+        "en": {
+          "title": "Terms of use",
+          "slug_segment": "terms",
+          "path": "legal/terms",
+          "body": "<h1>Terms of use</h1><p><strong>Last updated:</strong> March 2026</p><p>By accessing or using pulsar-framework.com (the \"Website\"), you agree to be bound by these terms. If you do not agree, do not use the Website.</p><h2>1. Accounts</h2><p>You must provide accurate, complete information when creating an account. You are responsible for maintaining the confidentiality of your credentials and for all activity that occurs under your account. One account per person. Sharing accounts is prohibited.</p><p>You must be at least 16 years old to create an account.</p><h2>2. Forum conduct</h2><p>You agree to follow the <a href=\"https://github.com/LennyObez/site-pulsar-framework/blob/main/.github/CODE_OF_CONDUCT.md\">Code of Conduct</a> when participating in the forum. Specifically, you agree not to:</p><ul><li>Post content that is illegal, harassing, threatening, or defamatory</li><li>Impersonate another person or entity</li><li>Post spam, advertisements, or unsolicited commercial content</li><li>Attempt to exploit, attack, or disrupt the Website or its users</li><li>Post content that infringes on intellectual property rights</li><li>Circumvent security measures, rate limits, or access controls</li></ul><p>We reserve the right to remove content and suspend or ban accounts that violate these terms. All moderation actions are logged in our audit system.</p><h2>3. Content ownership and license</h2><p>You retain ownership of content you post on the forum. By posting content, you grant us a non-exclusive, worldwide, royalty-free license to display, distribute, and reproduce your content on the Website for the purpose of operating the forum.</p><p>You may delete your own content subject to the forum's retention policies. Threads with replies may be anonymized rather than deleted to preserve conversation context.</p><h2>4. Intellectual property</h2><p>The Pulsar name, logo, and website design are the property of Lenny Obez. The Pulsar Framework source code is licensed under the Apache 2.0 license. Documentation content on this website is subject to its own license terms.</p><h2>5. Disclaimer of warranties</h2><p>The Website and the Pulsar Framework are provided \"as is\" and \"as available\" without warranties of any kind, either express or implied, including but not limited to implied warranties of merchantability, fitness for a particular purpose, and non-infringement.</p><h2>6. Limitation of liability</h2><p>To the maximum extent permitted by applicable law, we shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising out of or relating to your use of the Website or the Framework.</p><h2>7. Indemnification</h2><p>You agree to indemnify and hold us harmless from any claims, damages, or expenses arising from your use of the Website or violation of these terms.</p><h2>8. Governing law</h2><p>These terms are governed by the laws of Belgium. Any disputes shall be submitted to the courts of Belgium.</p><h2>9. Changes</h2><p>We may update these terms at any time. Registered users will be notified of material changes via email. Continued use of the Website after changes constitutes acceptance of the revised terms.</p>",
+          "meta_title": "Terms of use -- Pulsar Framework",
+          "meta_description": "Terms of use for pulsar-framework.com. Account rules, forum conduct, content ownership, intellectual property, and limitation of liability."
+        },
+        "fr": {
+          "title": "Conditions d'utilisation",
+          "slug_segment": "conditions",
+          "path": "legal/conditions",
+          "body": "<h1>Conditions d'utilisation</h1><p><strong>Derniere mise a jour :</strong> mars 2026</p><p>En accedant ou en utilisant pulsar-framework.com (le \"Site\"), vous acceptez d'etre lie par ces conditions. Si vous n'acceptez pas, n'utilisez pas le Site.</p><h2>1. Comptes</h2><p>Vous devez fournir des informations exactes et completes lors de la creation d'un compte. Vous etes responsable de la confidentialite de vos identifiants et de toute activite sur votre compte. Un compte par personne.</p><h2>2. Conduite sur le forum</h2><p>Vous acceptez de suivre le Code de conduite. Il est interdit de publier du contenu illegal, harcelant, menacant ou diffamatoire, d'usurper l'identite d'un tiers, de publier du spam, de tenter d'exploiter ou de perturber le Site.</p><h2>3. Propriete du contenu</h2><p>Vous conservez la propriete du contenu publie sur le forum. En publiant, vous nous accordez une licence non exclusive, mondiale et gratuite pour afficher et distribuer votre contenu sur le Site.</p><h2>4. Propriete intellectuelle</h2><p>Le nom, le logo et le design du site Pulsar sont la propriete de Lenny Obez. Le code source du framework est sous licence Apache 2.0.</p><h2>5. Limitation de responsabilite</h2><p>Le Site et le Framework sont fournis \"en l'etat\" sans garantie d'aucune sorte. Nous ne sommes pas responsables des dommages indirects decoulant de l'utilisation du Site.</p><h2>6. Droit applicable</h2><p>Ces conditions sont regies par le droit belge. Tout litige sera soumis aux tribunaux de Belgique.</p>",
+          "meta_title": "Conditions d'utilisation -- Pulsar Framework",
+          "meta_description": "Conditions d'utilisation de pulsar-framework.com."
+        },
+        "nl": {
+          "title": "Gebruiksvoorwaarden",
+          "slug_segment": "voorwaarden",
+          "path": "legal/voorwaarden",
+          "body": "<h1>Gebruiksvoorwaarden</h1><p><strong>Laatst bijgewerkt:</strong> maart 2026</p><p>Door pulsar-framework.com te bezoeken of te gebruiken, stemt u in met deze voorwaarden.</p><h2>1. Accounts</h2><p>U moet nauwkeurige informatie verstrekken bij het aanmaken van een account. U bent verantwoordelijk voor alle activiteit onder uw account. Een account per persoon.</p><h2>2. Forumgedrag</h2><p>U stemt in met de Gedragscode. Het is verboden illegale, intimiderende of lasterlijke inhoud te plaatsen.</p><h2>3. Eigendom van inhoud</h2><p>U behoudt eigendom van gepubliceerde inhoud. U verleent ons een niet-exclusieve licentie om uw inhoud op het platform weer te geven.</p><h2>4. Toepasselijk recht</h2><p>Belgisch recht is van toepassing. Geschillen worden voorgelegd aan de Belgische rechtbanken.</p>",
+          "meta_title": "Gebruiksvoorwaarden -- Pulsar Framework",
+          "meta_description": "Gebruiksvoorwaarden van pulsar-framework.com."
+        },
+        "de": {
+          "title": "Nutzungsbedingungen",
+          "slug_segment": "nutzungsbedingungen",
+          "path": "legal/nutzungsbedingungen",
+          "body": "<h1>Nutzungsbedingungen</h1><p><strong>Zuletzt aktualisiert:</strong> Marz 2026</p><p>Durch den Zugriff auf oder die Nutzung von pulsar-framework.com stimmen Sie diesen Bedingungen zu.</p><h2>1. Konten</h2><p>Sie mussen bei der Kontoerstellung genaue Informationen angeben. Sie sind fur alle Aktivitaten unter Ihrem Konto verantwortlich. Ein Konto pro Person.</p><h2>2. Forenverhalten</h2><p>Sie stimmen dem Verhaltenskodex zu. Es ist verboten, illegale, belastigende oder verleumderische Inhalte zu veroffentlichen.</p><h2>3. Eigentum an Inhalten</h2><p>Sie behalten das Eigentum an veroffentlichten Inhalten. Sie gewahren uns eine nicht-exklusive Lizenz zur Anzeige Ihrer Inhalte.</p><h2>4. Anwendbares Recht</h2><p>Belgisches Recht gilt. Streitigkeiten werden den belgischen Gerichten vorgelegt.</p>",
+          "meta_title": "Nutzungsbedingungen -- Pulsar Framework",
+          "meta_description": "Nutzungsbedingungen von pulsar-framework.com."
+        }
+      }
+    },
+
+    {
+      "content_type": "page",
+      "status": "draft",
+      "author_id": "019cd31f-e597-7550-a825-11c2af83fae6",
+      "translations": {
+        "en": {
+          "title": "Cookie policy",
+          "slug_segment": "cookies",
+          "path": "legal/cookies",
+          "body": "<h1>Cookie policy</h1><p><strong>Last updated:</strong> March 2026</p><p>This cookie policy explains what cookies pulsar-framework.com uses, why, and how you can manage them.</p><h2>What are cookies</h2><p>Cookies are small text files stored on your device by your web browser. They help websites remember your preferences and maintain your session.</p><h2>Cookies we use</h2><table><thead><tr><th>Name</th><th>Purpose</th><th>Duration</th><th>Category</th><th>Set by</th></tr></thead><tbody><tr><td><code>PULSAR_SESSION</code></td><td>Maintains your login session. Contains an encrypted session identifier. Required for authentication, CSRF protection, and personalized features. Without this cookie, you cannot log in or use the forum.</td><td>2 hours (rolling, renewed on activity)</td><td>Strictly necessary</td><td>First-party</td></tr><tr><td><code>theme</code></td><td>Stores your dark/light mode preference so it persists across page loads and visits. Not sent to the server on most requests.</td><td>1 year</td><td>Functional</td><td>First-party (localStorage)</td></tr><tr><td><code>locale</code></td><td>Stores your preferred language (en, fr, nl, or de) when you manually select a language. Overrides browser language detection.</td><td>1 year</td><td>Functional</td><td>First-party</td></tr></tbody></table><h2>Cookies we do NOT use</h2><p>We do not use:</p><ul><li><strong>Analytics cookies</strong> -- No Google Analytics, Matomo, Plausible, or any tracking cookies</li><li><strong>Advertising cookies</strong> -- No Facebook Pixel, Google Ads, or retargeting cookies</li><li><strong>Third-party social media cookies</strong> -- No embedded social media widgets that set cookies</li><li><strong>Fingerprinting</strong> -- No canvas fingerprinting, WebGL fingerprinting, or other browser fingerprinting techniques for tracking purposes. We use user agent validation only for session security.</li></ul><h2>Third-party services and cookies</h2><p>The following third-party services are loaded on our pages:</p><ul><li><strong>FontAwesome CDN (cdnjs.cloudflare.com)</strong> -- Serves icon fonts. Cloudflare may set a <code>__cf_bm</code> cookie for bot management. This is a strictly necessary cookie set by the CDN provider, not by us.</li></ul><p>No other third-party scripts, pixels, or beacons are loaded.</p><h2>Managing cookies</h2><p>You can manage cookies through your browser settings:</p><ul><li><strong>Delete all cookies</strong> -- This will log you out and reset your preferences</li><li><strong>Block all cookies</strong> -- You will not be able to log in or use the forum</li><li><strong>Block third-party cookies</strong> -- The site will function normally since we don't rely on third-party cookies</li></ul><h2>Changes to this policy</h2><p>If we add new cookies or change how existing cookies work, we will update this page and the \"last updated\" date.</p>",
+          "meta_title": "Cookie policy -- Pulsar Framework",
+          "meta_description": "Cookie policy for pulsar-framework.com. Only essential and functional cookies. No analytics, advertising, or third-party tracking."
+        },
+        "fr": {
+          "title": "Politique de cookies",
+          "slug_segment": "cookies",
+          "path": "legal/cookies",
+          "body": "<h1>Politique de cookies</h1><p><strong>Derniere mise a jour :</strong> mars 2026</p><h2>Cookies utilises</h2><table><thead><tr><th>Nom</th><th>Objet</th><th>Duree</th><th>Categorie</th></tr></thead><tbody><tr><td><code>PULSAR_SESSION</code></td><td>Gestion de session. Contient un identifiant de session chiffre. Necessaire pour l'authentification et la protection CSRF.</td><td>2 heures</td><td>Strictement necessaire</td></tr><tr><td><code>theme</code></td><td>Preference mode sombre/clair</td><td>1 an</td><td>Fonctionnel</td></tr><tr><td><code>locale</code></td><td>Preference de langue</td><td>1 an</td><td>Fonctionnel</td></tr></tbody></table><h2>Cookies que nous n'utilisons PAS</h2><ul><li>Pas de cookies d'analyse (Google Analytics, Matomo, etc.)</li><li>Pas de cookies publicitaires (Facebook Pixel, Google Ads, etc.)</li><li>Pas de cookies de reseaux sociaux tiers</li><li>Pas de fingerprinting navigateur a des fins de tracking</li></ul><h2>Gestion des cookies</h2><p>Vous pouvez gerer les cookies via les parametres de votre navigateur. Bloquer tous les cookies vous empechera de vous connecter.</p>",
+          "meta_title": "Politique de cookies -- Pulsar Framework",
+          "meta_description": "Politique de cookies de pulsar-framework.com. Cookies essentiels et fonctionnels uniquement."
+        },
+        "nl": {
+          "title": "Cookiebeleid",
+          "slug_segment": "cookies",
+          "path": "legal/cookies",
+          "body": "<h1>Cookiebeleid</h1><p><strong>Laatst bijgewerkt:</strong> maart 2026</p><h2>Gebruikte cookies</h2><table><thead><tr><th>Naam</th><th>Doel</th><th>Duur</th><th>Categorie</th></tr></thead><tbody><tr><td><code>PULSAR_SESSION</code></td><td>Sessiebeheer en authenticatie</td><td>2 uur</td><td>Strikt noodzakelijk</td></tr><tr><td><code>theme</code></td><td>Donker/licht modus voorkeur</td><td>1 jaar</td><td>Functioneel</td></tr><tr><td><code>locale</code></td><td>Taalvoorkeur</td><td>1 jaar</td><td>Functioneel</td></tr></tbody></table><h2>Cookies die we NIET gebruiken</h2><ul><li>Geen analytics cookies</li><li>Geen advertentiecookies</li><li>Geen sociale media cookies van derden</li></ul>",
+          "meta_title": "Cookiebeleid -- Pulsar Framework",
+          "meta_description": "Cookiebeleid van pulsar-framework.com."
+        },
+        "de": {
+          "title": "Cookie-Richtlinie",
+          "slug_segment": "cookies",
+          "path": "legal/cookies",
+          "body": "<h1>Cookie-Richtlinie</h1><p><strong>Zuletzt aktualisiert:</strong> Marz 2026</p><h2>Verwendete Cookies</h2><table><thead><tr><th>Name</th><th>Zweck</th><th>Dauer</th><th>Kategorie</th></tr></thead><tbody><tr><td><code>PULSAR_SESSION</code></td><td>Sitzungsverwaltung und Authentifizierung</td><td>2 Stunden</td><td>Unbedingt erforderlich</td></tr><tr><td><code>theme</code></td><td>Dunkel/Hell-Modus Praferenz</td><td>1 Jahr</td><td>Funktional</td></tr><tr><td><code>locale</code></td><td>Sprachpraferenz</td><td>1 Jahr</td><td>Funktional</td></tr></tbody></table><h2>Cookies, die wir NICHT verwenden</h2><ul><li>Keine Analytics-Cookies</li><li>Keine Werbe-Cookies</li><li>Keine Social-Media-Cookies von Drittanbietern</li></ul>",
+          "meta_title": "Cookie-Richtlinie -- Pulsar Framework",
+          "meta_description": "Cookie-Richtlinie von pulsar-framework.com."
+        }
+      }
+    },
+
+    {
+      "content_type": "page",
+      "status": "draft",
+      "author_id": "019cd31f-e597-7550-a825-11c2af83fae6",
+      "translations": {
+        "en": {
+          "title": "Legal imprint",
+          "slug_segment": "imprint",
+          "path": "legal/imprint",
+          "body": "<h1>Legal imprint</h1><p>Required under EU Directive 2000/31/EC (E-Commerce Directive) and Belgian law.</p><h2>Website operator</h2><dl><dt>Name</dt><dd>Lenny Obez</dd><dt>Country</dt><dd>Belgium</dd><dt>Email</dt><dd><a href=\"mailto:contact@pulsar-framework.com\">contact@pulsar-framework.com</a></dd></dl><h2>Hosting provider</h2><dl><dt>Provider</dt><dd>Amazon Web Services (AWS)</dd><dt>Region</dt><dd>eu-west-3 (Paris, France)</dd><dt>Service</dt><dd>EC2 with Plesk and CloudFront CDN</dd></dl><h2>Domain registrar</h2><p>Domains pulsar-framework.com and pulsarframework.com are registered through a commercial domain registrar. DNS is managed via AWS Route 53 with DNSSEC enabled.</p><h2>Content responsibility</h2><p>Lenny Obez is responsible for the content of this website pursuant to Section 6(1) of the Belgian Act of 11 March 2003 on certain legal aspects of information society services.</p><h2>Online dispute resolution</h2><p>The European Commission provides an online dispute resolution (ODR) platform at:<br><a href=\"https://ec.europa.eu/consumers/odr\" rel=\"noopener\" target=\"_blank\">https://ec.europa.eu/consumers/odr</a></p><p>We are not obliged to and do not participate in dispute resolution proceedings before a consumer arbitration board.</p><h2>Copyright</h2><p>Website design, text content, and the Pulsar brand are copyright Lenny Obez. The Pulsar Framework source code is licensed under the Apache License 2.0. Documentation may be subject to separate license terms.</p>",
+          "meta_title": "Legal imprint -- Pulsar Framework",
+          "meta_description": "Legal imprint (Impressum) for pulsar-framework.com as required by EU E-Commerce Directive and Belgian law."
+        },
+        "fr": {
+          "title": "Mentions legales",
+          "slug_segment": "mentions-legales",
+          "path": "legal/mentions-legales",
+          "body": "<h1>Mentions legales</h1><p>Requises en vertu de la Directive europeenne 2000/31/CE (Directive sur le commerce electronique) et du droit belge.</p><h2>Editeur du site</h2><dl><dt>Nom</dt><dd>Lenny Obez</dd><dt>Pays</dt><dd>Belgique</dd><dt>Email</dt><dd><a href=\"mailto:contact@pulsar-framework.com\">contact@pulsar-framework.com</a></dd></dl><h2>Hebergeur</h2><dl><dt>Fournisseur</dt><dd>Amazon Web Services (AWS)</dd><dt>Region</dt><dd>eu-west-3 (Paris, France)</dd><dt>Service</dt><dd>EC2 avec Plesk et CloudFront CDN</dd></dl><h2>Resolution des litiges en ligne</h2><p>La Commission europeenne met a disposition une plateforme de resolution des litiges en ligne :<br><a href=\"https://ec.europa.eu/consumers/odr\" rel=\"noopener\" target=\"_blank\">https://ec.europa.eu/consumers/odr</a></p>",
+          "meta_title": "Mentions legales -- Pulsar Framework",
+          "meta_description": "Mentions legales de pulsar-framework.com conformement a la directive europeenne sur le commerce electronique et au droit belge."
+        },
+        "nl": {
+          "title": "Juridische informatie",
+          "slug_segment": "juridisch",
+          "path": "legal/juridisch",
+          "body": "<h1>Juridische informatie</h1><p>Vereist onder EU-richtlijn 2000/31/EG en Belgisch recht.</p><h2>Website-exploitant</h2><dl><dt>Naam</dt><dd>Lenny Obez</dd><dt>Land</dt><dd>Belgie</dd><dt>Email</dt><dd><a href=\"mailto:contact@pulsar-framework.com\">contact@pulsar-framework.com</a></dd></dl><h2>Hostingprovider</h2><dl><dt>Provider</dt><dd>Amazon Web Services (AWS)</dd><dt>Regio</dt><dd>eu-west-3 (Parijs, Frankrijk)</dd></dl><h2>Online geschillenbeslechting</h2><p>EU-platform: <a href=\"https://ec.europa.eu/consumers/odr\" rel=\"noopener\" target=\"_blank\">https://ec.europa.eu/consumers/odr</a></p>",
+          "meta_title": "Juridische informatie -- Pulsar Framework",
+          "meta_description": "Juridische informatie van pulsar-framework.com."
+        },
+        "de": {
+          "title": "Impressum",
+          "slug_segment": "impressum",
+          "path": "legal/impressum",
+          "body": "<h1>Impressum</h1><p>Angaben gemaess EU-Richtlinie 2000/31/EG (E-Commerce-Richtlinie) und belgischem Recht.</p><h2>Website-Betreiber</h2><dl><dt>Name</dt><dd>Lenny Obez</dd><dt>Land</dt><dd>Belgien</dd><dt>E-Mail</dt><dd><a href=\"mailto:contact@pulsar-framework.com\">contact@pulsar-framework.com</a></dd></dl><h2>Hosting-Anbieter</h2><dl><dt>Anbieter</dt><dd>Amazon Web Services (AWS)</dd><dt>Region</dt><dd>eu-west-3 (Paris, Frankreich)</dd></dl><h2>Online-Streitbeilegung</h2><p>Die Europaische Kommission stellt eine Plattform zur Online-Streitbeilegung bereit:<br><a href=\"https://ec.europa.eu/consumers/odr\" rel=\"noopener\" target=\"_blank\">https://ec.europa.eu/consumers/odr</a></p>",
+          "meta_title": "Impressum -- Pulsar Framework",
+          "meta_description": "Impressum von pulsar-framework.com gemaess EU-Richtlinie und belgischem Recht."
+        }
+      }
+    },
+
+    {
+      "content_type": "page",
+      "status": "draft",
+      "author_id": "019cd31f-e597-7550-a825-11c2af83fae6",
+      "translations": {
+        "en": {
+          "title": "Sponsors",
+          "slug_segment": "sponsors",
+          "path": "sponsors",
+          "body": "<h1>Support Pulsar</h1><p class=\"lead\">Pulsar is open-source software maintained by a small team. Sponsorships help fund development, infrastructure costs, security audits, and documentation. Every contribution makes a difference.</p><section class=\"sponsor-tiers\"><h2>Sponsor tiers</h2><div class=\"sponsor-tiers__grid\"><div class=\"sponsor-tiers__card sponsor-tiers__card--platinum\"><h3>Platinum</h3><p class=\"sponsor-tiers__price\">$2,000/month</p><ul><li>Logo on homepage hero section</li><li>Logo in documentation sidebar</li><li>Logo in project README</li><li>Priority support channel (direct access to maintainer)</li><li>Early access to release candidates</li><li>Named acknowledgment in every release</li><li>Custom integration support (up to 2 hours/month)</li></ul></div><div class=\"sponsor-tiers__card sponsor-tiers__card--gold\"><h3>Gold</h3><p class=\"sponsor-tiers__price\">$500/month</p><ul><li>Logo on sponsors page (prominent placement)</li><li>Logo in project README</li><li>Named acknowledgment in release notes</li><li>Early access to release candidates</li><li>Priority issue triage</li></ul></div><div class=\"sponsor-tiers__card sponsor-tiers__card--silver\"><h3>Silver</h3><p class=\"sponsor-tiers__price\">$100/month</p><ul><li>Logo on sponsors page</li><li>Named acknowledgment on the website</li><li>Access to sponsor-only discussion channel</li></ul></div><div class=\"sponsor-tiers__card sponsor-tiers__card--bronze\"><h3>Bronze</h3><p class=\"sponsor-tiers__price\">$25/month</p><ul><li>Name listed on sponsors page</li><li>Access to sponsor-only discussion channel</li></ul></div><div class=\"sponsor-tiers__card sponsor-tiers__card--backer\"><h3>Backer</h3><p class=\"sponsor-tiers__price\">$5/month</p><ul><li>Listed in the backers section on the sponsors page</li><li>Our genuine gratitude</li></ul></div></div></section><section class=\"sponsor-cta\"><h2>How to sponsor</h2><div class=\"sponsor-cta__grid\"><div class=\"sponsor-cta__card\"><h3>GitHub Sponsors</h3><p>Sponsor directly through GitHub. Your contribution appears on your GitHub profile. Some employers offer matching programs for open-source sponsorship.</p><a href=\"https://github.com/sponsors/LennyObez\" class=\"btn btn--primary\" target=\"_blank\" rel=\"noopener\">Sponsor on GitHub</a></div><div class=\"sponsor-cta__card\"><h3>Open Collective</h3><p>Transparent finances. Every transaction is public. Ideal for organizations that need invoices or expense reports for open-source contributions.</p><a href=\"#\" class=\"btn btn--secondary\">Open Collective (coming soon)</a></div></div></section><section class=\"sponsor-faq\"><h2>Frequently asked questions</h2><div class=\"faq__list\"><div class=\"faq__item\"><h3>What do sponsorship funds cover?</h3><p>Sponsorship funds are used for: (1) developer time on framework development, bug fixes, and security patches; (2) infrastructure costs (AWS hosting, domain registration, email services); (3) professional security audits; (4) documentation writing and translation; (5) CI/CD infrastructure and testing tools.</p></div><div class=\"faq__item\"><h3>Is my sponsorship tax-deductible?</h3><p>This depends on your jurisdiction and how the sponsorship is structured. Through Open Collective, you receive invoices that may qualify as a business expense. Consult your tax advisor for specifics.</p></div><div class=\"faq__item\"><h3>Can I sponsor with a one-time payment?</h3><p>Yes. Both GitHub Sponsors and Open Collective accept one-time contributions. Tier benefits apply for the month of the contribution.</p></div><div class=\"faq__item\"><h3>How is fund usage transparent?</h3><p>On Open Collective, every transaction (income and expense) is publicly visible. We also publish an annual financial summary on the blog.</p></div></div></section>",
+          "meta_title": "Sponsors -- support Pulsar development",
+          "meta_description": "Support Pulsar Framework development through GitHub Sponsors or Open Collective. Sponsor tiers with logo placement, priority support, and early access."
+        },
+        "fr": {
+          "title": "Sponsors",
+          "slug_segment": "sponsors",
+          "path": "sponsors",
+          "body": "<h1>Soutenir Pulsar</h1><p class=\"lead\">Pulsar est un logiciel open-source maintenu par une petite equipe. Les parrainages financent le developpement, l'infrastructure, les audits de securite et la documentation.</p><h2>Niveaux de parrainage</h2><div class=\"sponsor-tiers__grid\"><div class=\"sponsor-tiers__card\"><h3>Platinum -- 2 000 $/mois</h3><ul><li>Logo sur la page d'accueil</li><li>Logo dans la barre laterale de la documentation</li><li>Logo dans le README du projet</li><li>Canal de support prioritaire</li><li>Acces anticipe aux release candidates</li></ul></div><div class=\"sponsor-tiers__card\"><h3>Gold -- 500 $/mois</h3><ul><li>Logo sur la page sponsors</li><li>Logo dans le README</li><li>Mention dans les notes de version</li></ul></div><div class=\"sponsor-tiers__card\"><h3>Silver -- 100 $/mois</h3><ul><li>Logo sur la page sponsors</li><li>Mention sur le site</li></ul></div><div class=\"sponsor-tiers__card\"><h3>Bronze -- 25 $/mois</h3><ul><li>Nom sur la page sponsors</li></ul></div><div class=\"sponsor-tiers__card\"><h3>Backer -- 5 $/mois</h3><ul><li>Liste dans la section backers</li></ul></div></div><h2>Comment sponsoriser</h2><p>Via <a href=\"https://github.com/sponsors/LennyObez\" target=\"_blank\" rel=\"noopener\">GitHub Sponsors</a> ou Open Collective (bientot disponible).</p>",
+          "meta_title": "Sponsors -- soutenir le developpement de Pulsar",
+          "meta_description": "Soutenez le developpement du Pulsar Framework via GitHub Sponsors ou Open Collective."
+        },
+        "nl": {
+          "title": "Sponsors",
+          "slug_segment": "sponsors",
+          "path": "sponsors",
+          "body": "<h1>Steun Pulsar</h1><p class=\"lead\">Pulsar is open-source software onderhouden door een klein team. Sponsoring helpt bij het financieren van ontwikkeling, infrastructuur en beveiligingsaudits.</p><h2>Sponsorniveaus</h2><ul><li><strong>Platinum ($ 2.000/maand)</strong> -- Logo op homepage, documentatie en README</li><li><strong>Gold ($ 500/maand)</strong> -- Logo op sponsors pagina en README</li><li><strong>Silver ($ 100/maand)</strong> -- Logo op sponsors pagina</li><li><strong>Bronze ($ 25/maand)</strong> -- Naam op sponsors pagina</li><li><strong>Backer ($ 5/maand)</strong> -- Vermelding in backers sectie</li></ul><p>Sponsor via <a href=\"https://github.com/sponsors/LennyObez\" target=\"_blank\" rel=\"noopener\">GitHub Sponsors</a>.</p>",
+          "meta_title": "Sponsors -- steun Pulsar-ontwikkeling",
+          "meta_description": "Steun Pulsar Framework-ontwikkeling via GitHub Sponsors of Open Collective."
+        },
+        "de": {
+          "title": "Sponsoren",
+          "slug_segment": "sponsoren",
+          "path": "sponsoren",
+          "body": "<h1>Pulsar unterstutzen</h1><p class=\"lead\">Pulsar ist Open-Source-Software, gepflegt von einem kleinen Team. Sponsoring hilft bei der Finanzierung von Entwicklung, Infrastruktur und Sicherheitsaudits.</p><h2>Sponsoren-Stufen</h2><ul><li><strong>Platinum ($ 2.000/Monat)</strong> -- Logo auf Homepage, Dokumentation und README</li><li><strong>Gold ($ 500/Monat)</strong> -- Logo auf Sponsorenseite und README</li><li><strong>Silver ($ 100/Monat)</strong> -- Logo auf Sponsorenseite</li><li><strong>Bronze ($ 25/Monat)</strong> -- Name auf Sponsorenseite</li><li><strong>Backer ($ 5/Monat)</strong> -- Auflistung im Backer-Bereich</li></ul><p>Sponsern Sie uber <a href=\"https://github.com/sponsors/LennyObez\" target=\"_blank\" rel=\"noopener\">GitHub Sponsors</a>.</p>",
+          "meta_title": "Sponsoren -- Pulsar-Entwicklung unterstutzen",
+          "meta_description": "Unterstutzen Sie die Pulsar Framework-Entwicklung uber GitHub Sponsors oder Open Collective."
+        }
+      }
+    },
+
+    {
+      "content_type": "page",
+      "status": "draft",
+      "author_id": "019cd31f-e597-7550-a825-11c2af83fae6",
+      "translations": {
+        "en": {
+          "title": "Showcase",
+          "slug_segment": "showcase",
+          "path": "showcase",
+          "body": "<h1>Built with Pulsar</h1><p class=\"lead\">Projects and applications built with the Pulsar Framework. From banking platforms to healthcare portals, see what teams are building with precision-engineered PHP.</p><section class=\"showcase-intro\"><h2>Featured projects</h2><p>No projects have been submitted yet. Pulsar is approaching its 1.0 stable release, and we expect the first showcase submissions soon.</p><h2>Submit your project</h2><p>Built something with Pulsar? We would love to feature it. Projects are reviewed for quality and relevance before being listed.</p><p>To submit your project, create a thread in the <a href=\"/forum/category/showcase\">Showcase category</a> on the forum with:</p><ul><li>Project name and URL</li><li>Brief description (1-2 paragraphs)</li><li>Industry or use case</li><li>Pulsar extensions used</li><li>A screenshot or demo link</li></ul></section>",
+          "meta_title": "Showcase -- projects built with Pulsar Framework",
+          "meta_description": "Discover projects and applications built with the Pulsar Framework. Banking platforms, healthcare portals, and regulated-industry applications."
+        },
+        "fr": {
+          "title": "Vitrine",
+          "slug_segment": "vitrine",
+          "path": "vitrine",
+          "body": "<h1>Construit avec Pulsar</h1><p class=\"lead\">Projets et applications construits avec le Pulsar Framework. Des plateformes bancaires aux portails de sante, decouvrez ce que les equipes construisent avec du PHP de precision.</p><h2>Projets en vedette</h2><p>Aucun projet n'a encore ete soumis. Pulsar approche sa version stable 1.0, et nous attendons les premieres soumissions prochainement.</p><h2>Soumettez votre projet</h2><p>Vous avez construit quelque chose avec Pulsar ? Creez un sujet dans la <a href=\"/fr/forum/category/showcase\">categorie Vitrine</a> du forum.</p>",
+          "meta_title": "Vitrine -- projets construits avec Pulsar Framework",
+          "meta_description": "Decouvrez les projets construits avec le Pulsar Framework."
+        },
+        "nl": {
+          "title": "Showcase",
+          "slug_segment": "showcase",
+          "path": "showcase",
+          "body": "<h1>Gebouwd met Pulsar</h1><p class=\"lead\">Projecten en applicaties gebouwd met het Pulsar Framework.</p><h2>Uitgelichte projecten</h2><p>Er zijn nog geen projecten ingediend. Pulsar nadert de stabiele 1.0-release.</p><h2>Dien uw project in</h2><p>Iets gebouwd met Pulsar? Maak een topic in de <a href=\"/nl/forum/category/showcase\">Showcase-categorie</a> op het forum.</p>",
+          "meta_title": "Showcase -- projecten gebouwd met Pulsar Framework",
+          "meta_description": "Ontdek projecten gebouwd met het Pulsar Framework."
+        },
+        "de": {
+          "title": "Showcase",
+          "slug_segment": "showcase",
+          "path": "showcase",
+          "body": "<h1>Gebaut mit Pulsar</h1><p class=\"lead\">Projekte und Anwendungen, die mit dem Pulsar Framework erstellt wurden.</p><h2>Vorgestellte Projekte</h2><p>Es wurden noch keine Projekte eingereicht. Pulsar nahert sich dem stabilen 1.0-Release.</p><h2>Reichen Sie Ihr Projekt ein</h2><p>Etwas mit Pulsar gebaut? Erstellen Sie einen Beitrag in der <a href=\"/de/forum/category/showcase\">Showcase-Kategorie</a> im Forum.</p>",
+          "meta_title": "Showcase -- Projekte mit Pulsar Framework",
+          "meta_description": "Projekte und Anwendungen mit dem Pulsar Framework."
+        }
+      }
+    },
+
+    {
+      "content_type": "page",
+      "status": "draft",
+      "author_id": "019cd31f-e597-7550-a825-11c2af83fae6",
+      "translations": {
+        "en": {
+          "title": "Contact",
+          "slug_segment": "contact",
+          "path": "contact",
+          "body": "<h1>Contact</h1><p class=\"lead\">Have a question about Pulsar? Reach out through the appropriate channel below.</p><section class=\"contact-channels\"><div class=\"contact-channels__grid\"><div class=\"contact-channels__card\"><h2>General questions and help</h2><p>For general questions about Pulsar, installation issues, or usage help, the community forum is the best place. Other developers and the core team actively participate.</p><a href=\"/forum\" class=\"btn btn--primary\">Visit the forum</a></div><div class=\"contact-channels__card\"><h2>Bug reports and feature requests</h2><p>Found a bug or have a feature idea? Open an issue on GitHub. Please search existing issues first to avoid duplicates.</p><a href=\"https://github.com/LennyObez/pulsar-framework/issues\" class=\"btn btn--secondary\" target=\"_blank\" rel=\"noopener\">GitHub Issues</a></div><div class=\"contact-channels__card\"><h2>Security vulnerabilities</h2><p>If you have discovered a security vulnerability, please report it privately. Do not create a public issue. We follow a coordinated disclosure process and will acknowledge your report within 48 hours.</p><p><strong>Email:</strong> <a href=\"mailto:security@pulsar-framework.com\">security@pulsar-framework.com</a></p><p>See our <a href=\"https://github.com/LennyObez/site-pulsar-framework/blob/main/.github/SECURITY.md\">security policy</a> for details on scope, severity levels, and the disclosure process.</p></div><div class=\"contact-channels__card\"><h2>Sponsorship and partnerships</h2><p>Interested in sponsoring Pulsar or exploring a partnership? We welcome conversations about how we can work together.</p><p><strong>Email:</strong> <a href=\"mailto:contact@pulsar-framework.com\">contact@pulsar-framework.com</a></p></div><div class=\"contact-channels__card\"><h2>Press and media</h2><p>For press inquiries, interviews, or brand asset requests, contact us directly. A press kit with logos and brand guidelines is available on the <a href=\"/brand\">brand page</a>.</p><p><strong>Email:</strong> <a href=\"mailto:contact@pulsar-framework.com\">contact@pulsar-framework.com</a></p></div></div></section>",
+          "meta_title": "Contact -- Pulsar Framework",
+          "meta_description": "Get in touch with the Pulsar team. Community forum for questions, GitHub for bugs, and direct email for security reports and sponsorship."
+        },
+        "fr": {
+          "title": "Contact",
+          "slug_segment": "contact",
+          "path": "contact",
+          "body": "<h1>Contact</h1><p class=\"lead\">Une question sur Pulsar ? Contactez-nous via le canal approprie ci-dessous.</p><div class=\"contact-channels__grid\"><div class=\"contact-channels__card\"><h2>Questions generales et aide</h2><p>Pour les questions generales, les problemes d'installation ou l'aide a l'utilisation, le forum communautaire est le meilleur endroit.</p><a href=\"/fr/forum\" class=\"btn btn--primary\">Visiter le forum</a></div><div class=\"contact-channels__card\"><h2>Rapports de bugs et demandes de fonctionnalites</h2><p>Bug trouve ou idee de fonctionnalite ? Ouvrez un ticket sur GitHub.</p><a href=\"https://github.com/LennyObez/pulsar-framework/issues\" class=\"btn btn--secondary\" target=\"_blank\" rel=\"noopener\">GitHub Issues</a></div><div class=\"contact-channels__card\"><h2>Vulnerabilites de securite</h2><p>Signalez les vulnerabilites en prive a <a href=\"mailto:security@pulsar-framework.com\">security@pulsar-framework.com</a>. Ne creez pas de ticket public. Reponse sous 48 heures.</p></div><div class=\"contact-channels__card\"><h2>Sponsoring et partenariats</h2><p><a href=\"mailto:contact@pulsar-framework.com\">contact@pulsar-framework.com</a></p></div></div>",
+          "meta_title": "Contact -- Pulsar Framework",
+          "meta_description": "Contactez l'equipe Pulsar. Forum communautaire, GitHub Issues, et email pour la securite et le sponsoring."
+        },
+        "nl": {
+          "title": "Contact",
+          "slug_segment": "contact",
+          "path": "contact",
+          "body": "<h1>Contact</h1><p class=\"lead\">Heb je een vraag over Pulsar? Neem contact op via het juiste kanaal hieronder.</p><ul><li><strong>Algemene vragen</strong> -- <a href=\"/nl/forum\">Communityforum</a></li><li><strong>Bugrapporten</strong> -- <a href=\"https://github.com/LennyObez/pulsar-framework/issues\" target=\"_blank\" rel=\"noopener\">GitHub Issues</a></li><li><strong>Beveiligingskwetsbaarheden</strong> -- <a href=\"mailto:security@pulsar-framework.com\">security@pulsar-framework.com</a></li><li><strong>Sponsoring</strong> -- <a href=\"mailto:contact@pulsar-framework.com\">contact@pulsar-framework.com</a></li></ul>",
+          "meta_title": "Contact -- Pulsar Framework",
+          "meta_description": "Neem contact op met het Pulsar-team."
+        },
+        "de": {
+          "title": "Kontakt",
+          "slug_segment": "kontakt",
+          "path": "kontakt",
+          "body": "<h1>Kontakt</h1><p class=\"lead\">Haben Sie eine Frage zu Pulsar? Erreichen Sie uns uber den passenden Kanal.</p><ul><li><strong>Allgemeine Fragen</strong> -- <a href=\"/de/forum\">Community-Forum</a></li><li><strong>Fehlerberichte</strong> -- <a href=\"https://github.com/LennyObez/pulsar-framework/issues\" target=\"_blank\" rel=\"noopener\">GitHub Issues</a></li><li><strong>Sicherheitslucken</strong> -- <a href=\"mailto:security@pulsar-framework.com\">security@pulsar-framework.com</a></li><li><strong>Sponsoring</strong> -- <a href=\"mailto:contact@pulsar-framework.com\">contact@pulsar-framework.com</a></li></ul>",
+          "meta_title": "Kontakt -- Pulsar Framework",
+          "meta_description": "Kontaktieren Sie das Pulsar-Team."
+        }
+      }
+    },
+
+    {
+      "content_type": "article",
+      "status": "draft",
+      "author_id": "019cd31f-e597-7550-a825-11c2af83fae6",
+      "translations": {
+        "en": {
+          "title": "Introducing Pulsar Framework",
+          "slug_segment": "introducing-pulsar-framework",
+          "body": "<p class=\"lead\">We are excited to announce the public launch of Pulsar, a PHP 8.5+ HMVC framework engineered for mission-critical applications in regulated industries.</p><h2>Why another PHP framework?</h2><p>PHP has excellent frameworks for developer productivity (Laravel) and enterprise modularity (Symfony). What it lacked was a framework purpose-built for environments where failure is not an option: banking, healthcare, legal, and government systems.</p><p>These industries share a common set of requirements that no existing PHP framework addresses natively:</p><ul><li><strong>Tamper-evident audit trails</strong> that satisfy PCI DSS Requirement 10, HIPAA audit controls, and SOC 2 CC7</li><li><strong>Compliance controls</strong> that are architectural decisions, not afterthought packages</li><li><strong>Boundary enforcement</strong> verified in CI, not conventions teams hope to follow</li><li><strong>Observability</strong> built into the framework, not requiring external services</li><li><strong>Performance budgets</strong> that prevent regression, enforced as CI policy</li></ul><p>Pulsar fills this gap.</p><h2>What makes Pulsar different</h2><h3>36 core subsystems</h3><p>Pulsar's core provides HTTP handling, routing (O(1) static lookup), PSR-11 container with autowiring, PSR-15 middleware pipeline, typed configuration DTOs, event dispatching, caching, validation, form handling, view rendering (sandboxed templates), i18n (ICU MessageFormat), mail, notifications, queue processing, scheduling, and more. Each subsystem is wired through a dedicated class implementing <code>ServiceWiringInterface</code> -- no scanning, no magic discovery.</p><h3>15 first-party extensions</h3><p>CMS, ORM, Admin Panel, Form Builder, Payments, OAuth2, WebAuthn, Social SSO, GraphQL, OpenTelemetry, MCP Server, PSR-7 Bridge, Accessibility, gRPC, and Studio Console. Each extension has a JSON manifest, lifecycle hooks, dependency resolution, and trust tiers.</p><h3>HMAC-chained audit logs</h3><p>Every auditable action produces a log entry chained to its predecessor via HMAC. If any entry is modified, reordered, or deleted, the cryptographic chain breaks. This is verified at query time: <code>$auditService->verifyChain($from, $to)</code>. No external service required.</p><h3>Control packs</h3><p>Create a project with <code>pulsar new my-app --pack=banking</code> and get PCI DSS controls pre-configured: audit event definitions, data retention policies, middleware for Strong Customer Authentication, and a compliance matrix document. Packs are available for banking, healthcare, legal, SaaS, and API-focused projects.</p><h3>Studio Console</h3><p>A built-in observability dashboard that shows request latency percentiles, memory usage, database query counts, cache hit rates, and queue throughput in real time. No Datadog, no Grafana, no external dependency. When you need to integrate with external tools, the OpenTelemetry extension exports traces and metrics in OTLP format.</p><h2>Architecture in brief</h2><p>Pulsar uses Hierarchical MVC (HMVC) with enforced boundaries. Each module has an internal namespace that is checked in CI. The container resolves dependencies via constructor reflection with cached hints -- it does not scan directories. Routes are declared in extension boot methods, not inferred from file paths. Middleware is listed per-route, not applied by convention.</p><p>Configuration uses typed DTOs: <code>AppConfig</code>, <code>SecurityConfig</code>, <code>DatabaseConfig</code>, etc. Each is built from a PHP array via <code>fromArray()</code> with validated defaults. Environment variables override config values. No more wondering if a config key is a string or an array.</p><h2>Current status</h2><p>Pulsar is at version 1.0.0-rc.11. The API is stable. All 36 core subsystems are tested with:</p><ul><li>70%+ code coverage with PHPUnit 13</li><li>PHPStan level max with zero errors</li><li>Psalm level 1 with zero errors</li><li>Deptrac boundary enforcement on every commit</li><li>PER-CS2.0 code style</li></ul><p>The 1.0.0 stable release is planned for 2026.</p><h2>Get started</h2><p>Install Pulsar and build your first application:</p><pre><code>composer create-project lennyobez/pulsar-skeleton my-app\ncd my-app\ncomposer serve</code></pre><p>Read the <a href=\"/docs/getting-started\">getting started guide</a> for a complete walkthrough. Join the <a href=\"/forum\">community forum</a> if you have questions.</p>",
+          "excerpt": "Announcing the public launch of Pulsar, a PHP 8.5+ HMVC framework engineered for mission-critical applications in regulated industries. 36 core subsystems, 15 extensions, tamper-evident audit logging, and compliance by design.",
+          "meta_title": "Introducing Pulsar Framework -- precision-engineered PHP for systems that cannot fail",
+          "meta_description": "Announcing Pulsar, a PHP 8.5+ HMVC framework for regulated industries. Built-in compliance controls, HMAC-chained audit logging, Studio Console observability, and 15 first-party extensions."
+        }
+      }
+    },
+
+    {
+      "content_type": "article",
+      "status": "draft",
+      "author_id": "019cd31f-e597-7550-a825-11c2af83fae6",
+      "translations": {
+        "en": {
+          "title": "Getting started with Pulsar in 5 minutes",
+          "slug_segment": "getting-started-5-minutes",
+          "body": "<p class=\"lead\">This tutorial walks you through creating your first Pulsar application, from installation to running a web server with custom routes and a controller.</p><h2>Prerequisites</h2><p>Before you begin, make sure you have:</p><ul><li><strong>PHP 8.5 or later</strong> -- Pulsar uses native types, enums, fibers, and readonly classes</li><li><strong>Composer 2.x</strong> -- PHP dependency manager</li><li><strong>Required extensions:</strong> ext-sodium, ext-mbstring, ext-pdo, ext-openssl</li></ul><p>Verify your PHP version:</p><pre><code class=\"language-bash\">php -v\n# PHP 8.5.3 (cli) ...</code></pre><h2>Step 1: Create a new project</h2><pre><code class=\"language-bash\">composer create-project lennyobez/pulsar-skeleton my-app\ncd my-app</code></pre><p>This creates a project with the web preset. The installer generates cryptographically secure keys for <code>APP_KEY</code> and <code>PULSAR_MASTER_KEY</code> in your <code>.env</code> file automatically.</p><h2>Step 2: Explore the structure</h2><pre><code>my-app/\n├── config/\n│   ├── app.php           # Application name, environment, debug mode\n│   └── security.php      # Session, CSRF, headers, rate limiting\n├── public/\n│   └── index.php         # Entry point (all requests route here)\n├── resources/\n│   └── views/\n│       └── welcome.php   # Default welcome page\n├── src/                   # Your application code\n├── var/\n│   ├── cache/            # Compiled views, config cache\n│   └── log/              # Application logs\n├── .env                  # Environment variables (gitignored)\n├── .env.example          # Template for .env\n└── composer.json</code></pre><h2>Step 3: Start the development server</h2><pre><code class=\"language-bash\">composer serve\n# Starting PHP development server on http://localhost:8000</code></pre><p>Open <a href=\"http://localhost:8000\">http://localhost:8000</a> in your browser. You should see the Pulsar welcome page.</p><h2>Step 4: Add a custom route</h2><p>Open <code>public/index.php</code>. After the kernel is created, add your routes:</p><pre><code class=\"language-php\">&lt;?php\n\ndeclare(strict_types=1);\n\nrequire __DIR__ . '/../vendor/autoload.php';\n\nuse Pulsar\\Config\\ConfigManager;\nuse Pulsar\\Core\\Kernel;\nuse Pulsar\\Http\\Message\\Response;\n\n$configManager = new ConfigManager(__DIR__ . '/../config');\n$kernel = new Kernel(configManager: $configManager);\n\n// Add custom routes\n$kernel->router()->get('/', static fn() => Response::html(\n    '&lt;h1&gt;Welcome to Pulsar&lt;/h1&gt;&lt;p&gt;Your application is running.&lt;/p&gt;'\n), 'home');\n\n$kernel->router()->get('/hello/{name}', static function ($request, array $params): Response {\n    $name = htmlspecialchars($params['name'], ENT_QUOTES, 'UTF-8');\n    return Response::html(\"&lt;h1&gt;Hello, {$name}!&lt;/h1&gt;\");\n}, 'hello');\n\n$kernel->router()->get('/api/status', static fn() => Response::json([\n    'status' => 'ok',\n    'framework' => 'Pulsar',\n    'php' => PHP_VERSION,\n]), 'api.status');\n\n$kernel->run();</code></pre><p>Now visit:</p><ul><li><code>/hello/world</code> -- HTML greeting</li><li><code>/api/status</code> -- JSON status endpoint</li></ul><h2>Step 5: Create a controller</h2><p>Create <code>src/Controller/HomeController.php</code>:</p><pre><code class=\"language-php\">&lt;?php\n\ndeclare(strict_types=1);\n\nnamespace App\\Controller;\n\nuse Pulsar\\Http\\Message\\Request;\nuse Pulsar\\Http\\Message\\Response;\n\nfinal class HomeController\n{\n    public function index(Request $request, array $params): Response\n    {\n        return Response::html('&lt;h1&gt;Welcome to Pulsar&lt;/h1&gt;');\n    }\n\n    public function greet(Request $request, array $params): Response\n    {\n        $name = htmlspecialchars($params['name'] ?? 'Guest', ENT_QUOTES, 'UTF-8');\n        return Response::html(\"&lt;h1&gt;Hello, {$name}!&lt;/h1&gt;\");\n    }\n}</code></pre><p>Then update your routes to use the controller:</p><pre><code class=\"language-php\">use App\\Controller\\HomeController;\n\n$kernel->router()->get('/', [HomeController::class, 'index'], 'home');\n$kernel->router()->get('/hello/{name}', [HomeController::class, 'greet'], 'hello');</code></pre><h2>Next steps</h2><ul><li><a href=\"/docs/getting-started/configuration\">Configuration guide</a> -- Environment variables, typed DTOs, config caching</li><li><a href=\"/docs/core/routing\">Routing</a> -- Route groups, constraints, named routes, middleware</li><li><a href=\"/docs/core/container\">Container</a> -- Service binding, autowiring, lifetimes</li><li><a href=\"/docs/core/middleware\">Middleware</a> -- PSR-15 pipeline, named aliases, route-level middleware</li><li><a href=\"/docs/architecture/extension-system\">Extension system</a> -- Build modular applications with manifests and lifecycle hooks</li></ul>",
+          "excerpt": "Create your first Pulsar application in 5 minutes. Install, explore the structure, add custom routes, and build your first controller.",
+          "meta_title": "Getting started with Pulsar in 5 minutes -- a step-by-step tutorial",
+          "meta_description": "Step-by-step tutorial to create your first Pulsar PHP application. Installation, project structure, routing, and controller creation in 5 minutes."
+        }
+      }
+    },
+
+    {
+      "content_type": "article",
+      "status": "draft",
+      "author_id": "019cd31f-e597-7550-a825-11c2af83fae6",
+      "translations": {
+        "en": {
+          "title": "Understanding Pulsar's HMVC architecture",
+          "slug_segment": "understanding-hmvc-architecture",
+          "body": "<p class=\"lead\">Pulsar uses a Hierarchical Model-View-Controller (HMVC) architecture with enforced boundaries. This article explains what HMVC means in practice, how it differs from traditional MVC, and why it matters for large-scale applications in regulated industries.</p><h2>What is HMVC?</h2><p>HMVC extends the traditional MVC pattern by allowing modules to be organized hierarchically. Each module is a self-contained unit with its own controllers, views, models, and services. Modules can communicate through well-defined interfaces, but they cannot access each other's internal implementation details.</p><p>In Pulsar, every extension is an HMVC module. The framework itself is organized into subsystems (routing, container, security, caching, etc.) that follow the same boundary rules.</p><h2>Why not traditional MVC?</h2><p>Traditional MVC works well for small applications. But as applications grow, the flat structure leads to:</p><ul><li><strong>God controllers</strong> that handle too many concerns</li><li><strong>Service classes</strong> that depend on everything and everything depends on them</li><li><strong>Circular dependencies</strong> that make testing and refactoring dangerous</li><li><strong>Implicit coupling</strong> where a change in one area breaks another area in non-obvious ways</li></ul><p>HMVC solves these problems by enforcing module boundaries. Each module has a public API (interfaces, DTOs) and a private implementation (<code>Internal\\</code> namespace). The private implementation cannot be accessed from outside the module.</p><h2>Boundary enforcement in Pulsar</h2><p>Pulsar doesn't just suggest boundaries -- it enforces them. On every commit, two checks run:</p><h3>1. Deptrac architectural analysis</h3><p>Deptrac verifies that module dependencies follow the declared architecture. If module A depends on module B's internal namespace, the build fails:</p><pre><code class=\"language-yaml\"># tools/php/deptrac.yaml\nlayers:\n  - name: CmsPublic\n    collectors:\n      - type: className\n        regex: ^Pulsar\\\\Extension\\\\Cms\\\\(?!Internal\\\\)\n  - name: CmsInternal\n    collectors:\n      - type: className\n        regex: ^Pulsar\\\\Extension\\\\Cms\\\\Internal\\\\\n\nruleset:\n  CmsPublic:\n    - CmsInternal   # Public can access Internal\n  CmsInternal: []   # Internal cannot be accessed from outside</code></pre><h3>2. Custom boundary checks</h3><p>A custom PHP script (<code>scripts/boundary_check.php</code>) scans for additional violations that Deptrac's regex-based approach might miss: direct instantiation of internal classes, use of internal constants, and inheritance from internal base classes.</p><h2>The extension lifecycle</h2><p>Every Pulsar extension follows a defined lifecycle:</p><ol><li><strong>Discovery</strong> -- The extension loader scans directories for <code>pulsar.json</code> manifests</li><li><strong>Validation</strong> -- Compatibility is checked (PHP version, Pulsar version, dependencies)</li><li><strong>Dependency resolution</strong> -- Extensions are topologically sorted by their dependency declarations</li><li><strong>Registration</strong> -- Each extension registers its services in the container</li><li><strong>Pre-boot</strong> -- Optional phase for setup that must happen before the main boot</li><li><strong>Boot</strong> -- Extensions register routes, middleware, and initialize their functionality</li><li><strong>Post-boot</strong> -- Optional phase for work that needs all other extensions to be booted first</li></ol><p>This lifecycle ensures that extensions boot in the correct order and that dependencies are available when needed.</p><h2>Trust tiers</h2><p>Every extension has a trust tier declared in its manifest:</p><table><thead><tr><th>Tier</th><th>Access level</th><th>Example</th></tr></thead><tbody><tr><td><strong>Core</strong></td><td>Full access to all framework services</td><td>CMS, ORM, Admin</td></tr><tr><td><strong>Verified</strong></td><td>Access to most services, no direct encryption key access</td><td>Community extensions reviewed by the core team</td></tr><tr><td><strong>Community</strong></td><td>Standard service access, sandboxed capabilities</td><td>Third-party extensions from Packagist</td></tr><tr><td><strong>Untrusted</strong></td><td>Minimal access, heavily sandboxed</td><td>Extensions loaded for evaluation</td></tr></tbody></table><p>Trust tiers are enforced at the container level. When an untrusted extension requests an encryption service, the container returns a restricted implementation that cannot access the master key.</p><h2>Practical implications</h2><p>HMVC with enforced boundaries means:</p><ul><li><strong>Safe refactoring</strong> -- You can change a module's internal implementation without affecting other modules, because they can only depend on public interfaces</li><li><strong>Parallel development</strong> -- Teams can work on different modules simultaneously with confidence that they won't create hidden coupling</li><li><strong>Compliance evidence</strong> -- Auditors can verify that security controls are enforced at the architectural level, not just by convention</li><li><strong>Predictable dependency graphs</strong> -- The extension manifest declares every dependency. There are no surprise transitive dependencies</li></ul><h2>Further reading</h2><ul><li><a href=\"/docs/architecture/hmvc-modules\">HMVC modules documentation</a></li><li><a href=\"/docs/architecture/extension-system\">Extension system documentation</a></li><li><a href=\"/docs/architecture/boundary-enforcement\">Boundary enforcement documentation</a></li><li><a href=\"/docs/extensions/creating\">Creating your own extension</a></li></ul>",
+          "excerpt": "How Pulsar's Hierarchical MVC architecture enforces module boundaries, manages trust tiers, and enables safe parallel development in regulated environments.",
+          "meta_title": "Understanding Pulsar's HMVC architecture -- boundaries, trust tiers, and the extension lifecycle",
+          "meta_description": "Deep dive into Pulsar's HMVC architecture. Enforced module boundaries, extension lifecycle, trust tiers, Deptrac integration, and why HMVC matters for regulated applications."
+        }
+      }
+    }
+  ],
+
+  "taxonomies": [
+    {
+      "slug": "blog-category",
+      "name": "Blog categories",
+      "hierarchical": false,
+      "locale": "en",
+      "terms": [
+        {"name": "Releases", "slug": "releases", "sort_order": 0},
+        {"name": "Tutorials", "slug": "tutorials", "sort_order": 1},
+        {"name": "Architecture", "slug": "architecture", "sort_order": 2},
+        {"name": "Compliance", "slug": "compliance", "sort_order": 3},
+        {"name": "Performance", "slug": "performance", "sort_order": 4},
+        {"name": "Extensions", "slug": "extensions", "sort_order": 5},
+        {"name": "Community", "slug": "community", "sort_order": 6}
+      ]
+    },
+    {
+      "slug": "industry",
+      "name": "Industries",
+      "hierarchical": false,
+      "locale": "en",
+      "terms": [
+        {"name": "Banking", "slug": "banking", "sort_order": 0},
+        {"name": "Healthcare", "slug": "healthcare", "sort_order": 1},
+        {"name": "Legal", "slug": "legal", "sort_order": 2},
+        {"name": "Insurance", "slug": "insurance", "sort_order": 3},
+        {"name": "Government", "slug": "government", "sort_order": 4},
+        {"name": "General enterprise", "slug": "general-enterprise", "sort_order": 5}
+      ]
+    },
+    {
+      "slug": "doc-section",
+      "name": "Documentation sections",
+      "hierarchical": false,
+      "locale": "en",
+      "terms": [
+        {"name": "Getting started", "slug": "getting-started", "sort_order": 0},
+        {"name": "Architecture", "slug": "architecture", "sort_order": 1},
+        {"name": "Core", "slug": "core", "sort_order": 2},
+        {"name": "Database", "slug": "database", "sort_order": 3},
+        {"name": "Security", "slug": "security", "sort_order": 4},
+        {"name": "Observability", "slug": "observability", "sort_order": 5},
+        {"name": "Enterprise", "slug": "enterprise", "sort_order": 6},
+        {"name": "Compliance", "slug": "compliance", "sort_order": 7},
+        {"name": "Extensions", "slug": "extensions", "sort_order": 8},
+        {"name": "CLI", "slug": "cli", "sort_order": 9},
+        {"name": "Performance", "slug": "performance", "sort_order": 10},
+        {"name": "Testing", "slug": "testing", "sort_order": 11},
+        {"name": "Contributing", "slug": "contributing", "sort_order": 12},
+        {"name": "Upgrade", "slug": "upgrade", "sort_order": 13}
+      ]
+    }
+  ],
+
+  "menus": [
+    {
+      "location": "header",
+      "locale": "en",
+      "name": "Main navigation",
+      "items": [
+        {
+          "label": "Docs",
+          "url": "/docs",
+          "sort_order": 0,
+          "children": [
+            {"label": "Getting started", "url": "/docs/getting-started", "sort_order": 0},
+            {"label": "Architecture", "url": "/docs/architecture", "sort_order": 1},
+            {"label": "Core", "url": "/docs/core/http", "sort_order": 2},
+            {"label": "Database", "url": "/docs/database/connections", "sort_order": 3},
+            {"label": "Security", "url": "/docs/security/authentication", "sort_order": 4},
+            {"label": "Observability", "url": "/docs/observability/logging", "sort_order": 5},
+            {"label": "Enterprise", "url": "/docs/enterprise/multi-tenancy", "sort_order": 6},
+            {"label": "Compliance", "url": "/docs/compliance/matrix", "sort_order": 7},
+            {"label": "View all docs", "url": "/docs", "sort_order": 8, "css_class": "menu-link--all"}
+          ]
+        },
+        {
+          "label": "Extensions",
+          "url": "/features/extensions",
+          "sort_order": 1,
+          "children": [
+            {"label": "CMS", "url": "/docs/extensions/cms", "sort_order": 0},
+            {"label": "Admin panel", "url": "/docs/extensions/admin", "sort_order": 1},
+            {"label": "ORM", "url": "/docs/extensions/orm", "sort_order": 2},
+            {"label": "Form builder", "url": "/docs/extensions/form", "sort_order": 3},
+            {"label": "OAuth2", "url": "/docs/extensions/oauth2", "sort_order": 4},
+            {"label": "WebAuthn", "url": "/docs/extensions/webauthn", "sort_order": 5},
+            {"label": "Payments", "url": "/docs/extensions/payments", "sort_order": 6},
+            {"label": "GraphQL", "url": "/docs/extensions/graphql", "sort_order": 7},
+            {"label": "OpenTelemetry", "url": "/docs/extensions/opentelemetry", "sort_order": 8},
+            {"label": "Browse all 15", "url": "/features/extensions", "sort_order": 9, "css_class": "menu-link--all"}
+          ]
+        },
+        {"label": "Blog", "url": "/blog", "sort_order": 2},
+        {"label": "Forum", "url": "/forum", "sort_order": 3},
+        {"label": "Showcase", "url": "/showcase", "sort_order": 4}
+      ]
+    },
+    {
+      "location": "header",
+      "locale": "fr",
+      "name": "Navigation principale",
+      "items": [
+        {"label": "Docs", "url": "/fr/docs", "sort_order": 0},
+        {"label": "Extensions", "url": "/fr/fonctionnalites/extensions", "sort_order": 1},
+        {"label": "Blog", "url": "/fr/blog", "sort_order": 2},
+        {"label": "Forum", "url": "/fr/forum", "sort_order": 3},
+        {"label": "Vitrine", "url": "/fr/vitrine", "sort_order": 4}
+      ]
+    },
+    {
+      "location": "header",
+      "locale": "nl",
+      "name": "Hoofdnavigatie",
+      "items": [
+        {"label": "Docs", "url": "/nl/docs", "sort_order": 0},
+        {"label": "Extensies", "url": "/nl/functies/extensies", "sort_order": 1},
+        {"label": "Blog", "url": "/nl/blog", "sort_order": 2},
+        {"label": "Forum", "url": "/nl/forum", "sort_order": 3},
+        {"label": "Showcase", "url": "/nl/showcase", "sort_order": 4}
+      ]
+    },
+    {
+      "location": "header",
+      "locale": "de",
+      "name": "Hauptnavigation",
+      "items": [
+        {"label": "Docs", "url": "/de/docs", "sort_order": 0},
+        {"label": "Erweiterungen", "url": "/de/funktionen/erweiterungen", "sort_order": 1},
+        {"label": "Blog", "url": "/de/blog", "sort_order": 2},
+        {"label": "Forum", "url": "/de/forum", "sort_order": 3},
+        {"label": "Showcase", "url": "/de/showcase", "sort_order": 4}
+      ]
+    },
+    {
+      "location": "footer",
+      "locale": "en",
+      "name": "Footer navigation",
+      "items": [
+        {
+          "label": "Framework",
+          "url": null,
+          "sort_order": 0,
+          "children": [
+            {"label": "Getting started", "url": "/docs/getting-started", "sort_order": 0},
+            {"label": "Features", "url": "/features", "sort_order": 1},
+            {"label": "Extensions", "url": "/features/extensions", "sort_order": 2},
+            {"label": "Showcase", "url": "/showcase", "sort_order": 3},
+            {"label": "Why Pulsar", "url": "/why-pulsar", "sort_order": 4}
+          ]
+        },
+        {
+          "label": "Resources",
+          "url": null,
+          "sort_order": 1,
+          "children": [
+            {"label": "Documentation", "url": "/docs", "sort_order": 0},
+            {"label": "Blog", "url": "/blog", "sort_order": 1},
+            {"label": "Changelog", "url": "/changelog", "sort_order": 2},
+            {"label": "Roadmap", "url": "/roadmap", "sort_order": 3},
+            {"label": "CLI reference", "url": "/docs/cli/commands", "sort_order": 4}
+          ]
+        },
+        {
+          "label": "Community",
+          "url": null,
+          "sort_order": 2,
+          "children": [
+            {"label": "Forum", "url": "/forum", "sort_order": 0},
+            {"label": "GitHub", "url": "https://github.com/LennyObez/pulsar-framework", "sort_order": 1, "target": "_blank"},
+            {"label": "Contributing", "url": "/docs/contributing/code-style", "sort_order": 2},
+            {"label": "Code of conduct", "url": "https://github.com/LennyObez/site-pulsar-framework/blob/main/.github/CODE_OF_CONDUCT.md", "sort_order": 3, "target": "_blank"},
+            {"label": "Newsletter", "url": "#newsletter", "sort_order": 4}
+          ]
+        },
+        {
+          "label": "Project",
+          "url": null,
+          "sort_order": 3,
+          "children": [
+            {"label": "About", "url": "/about", "sort_order": 0},
+            {"label": "Sponsors", "url": "/sponsors", "sort_order": 1},
+            {"label": "Contact", "url": "/contact", "sort_order": 2},
+            {"label": "Privacy", "url": "/legal/privacy", "sort_order": 3},
+            {"label": "Terms", "url": "/legal/terms", "sort_order": 4},
+            {"label": "Cookies", "url": "/legal/cookies", "sort_order": 5},
+            {"label": "Imprint", "url": "/legal/imprint", "sort_order": 6}
+          ]
+        }
+      ]
+    }
+  ],
+
+  "seo": {
+    "robots": "index, follow",
+    "og_type": "website",
+    "og_site_name": "Pulsar Framework",
+    "twitter_card": "summary_large_image"
+  },
+
+  "media": []
+}

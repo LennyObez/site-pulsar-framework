@@ -3,6 +3,8 @@
   "description": "Official website for the Pulsar Framework",
   "type": "project",
   "license": "proprietary",
+  "minimum-stability": "dev",
+  "prefer-stable": true,
   "require": {
     "php": ">=8.5",
     "lennyobez/pulsar": "^1.0"
