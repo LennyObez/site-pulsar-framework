@@ -1,0 +1,321 @@
+/* ==========================================================================
+   Pulsar Framework — Design Tokens
+   Precision-engineered CSS custom properties.
+   All values are intentional. Nothing is arbitrary.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Font Face Declarations
+   Self-hosted WOFF2 for GDPR compliance. No external font requests.
+   -------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter-var-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+    U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+    U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* --------------------------------------------------------------------------
+   Root Tokens — Light Mode (Default)
+   -------------------------------------------------------------------------- */
+
+:root {
+  /* --- Brand --- */
+  --color-primary: #0039CB;
+  --color-primary-light: #4D7AFF;
+  --color-primary-dark: #002A99;
+  --color-primary-faint: #E8EEFB;
+  --color-accent-cyan: #22D3EE;
+  --color-accent-violet: #7C3AED;
+
+  /* --- Neutral Scale (cool blue undertone) --- */
+  --color-neutral-50: #F8FAFC;
+  --color-neutral-100: #F1F5F9;
+  --color-neutral-200: #E2E8F0;
+  --color-neutral-300: #CBD5E1;
+  --color-neutral-400: #94A3B8;
+  --color-neutral-500: #64748B;
+  --color-neutral-600: #475569;
+  --color-neutral-700: #334155;
+  --color-neutral-800: #1E293B;
+  --color-neutral-900: #0F172A;
+  --color-neutral-950: #020617;
+
+  /* --- Semantic --- */
+  --color-success: #16A34A;
+  --color-success-light: #D1FAE5;
+  --color-warning: #CA8A04;
+  --color-warning-light: #FEF3C7;
+  --color-error: #DC2626;
+  --color-error-light: #FEE2E2;
+  --color-info: #2563EB;
+  --color-info-light: #DBEAFE;
+
+  /* --- Surfaces --- */
+  --color-bg: var(--color-neutral-50);
+  --color-bg-alt: #FFFFFF;
+  --color-bg-recessed: var(--color-neutral-100);
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #FFFFFF;
+  --color-overlay: rgba(15, 23, 42, 0.6);
+
+  /* --- Text --- */
+  --color-text: var(--color-neutral-900);
+  --color-text-secondary: var(--color-neutral-600);
+  --color-text-tertiary: var(--color-neutral-400);
+  --color-text-inverse: #FFFFFF;
+  --color-text-link: var(--color-primary);
+  --color-text-link-hover: var(--color-primary-dark);
+
+  /* --- Border --- */
+  --color-border: var(--color-neutral-200);
+  --color-border-strong: var(--color-neutral-300);
+  --color-border-focus: var(--color-primary);
+
+  /* --- Code — Observatory Instrument Theme --- */
+  --color-code-bg: var(--color-neutral-900);
+  --color-code-bg-header: var(--color-neutral-800);
+  --color-code-text: #E2E8F0;
+  --color-code-comment: #64748B;
+  --color-code-keyword: #7DD3FC;
+  --color-code-string: #86EFAC;
+  --color-code-number: #FCD34D;
+  --color-code-function: #C4B5FD;
+  --color-code-type: #67E8F9;
+  --color-code-attribute: #FCA5A1;
+  --color-code-variable: #F0ABFC;
+  --color-code-punctuation: #64748B;
+  --color-code-line-highlight: rgba(0, 57, 203, 0.08);
+  --color-code-line-highlight-border: var(--color-primary);
+  --color-code-diff-add: rgba(22, 163, 74, 0.1);
+  --color-code-diff-add-border: var(--color-success);
+  --color-code-diff-remove: rgba(220, 38, 38, 0.1);
+  --color-code-diff-remove-border: var(--color-error);
+
+  /* --- Typography --- */
+  --font-heading: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Source Code Pro', 'Cascadia Code', Consolas, Monaco, monospace;
+
+  /* --- Type Scale --- */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.75rem;
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+  --leading-loose: 1.75;
+
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  /* --- Spacing (4px base unit) --- */
+  --space-0: 0;
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+
+  /* --- Border Radius --- */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-pill: 9999px;
+
+  /* --- Shadows --- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  --shadow-focus: 0 0 0 2px rgba(0, 57, 203, 0.5);
+
+  /* --- Transitions --- */
+  --duration-fast: 100ms;
+  --duration-base: 150ms;
+  --duration-moderate: 200ms;
+  --duration-slow: 300ms;
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+
+  /* --- Layout --- */
+  --header-height: 4rem;
+  --sidebar-width: 280px;
+  --toc-width: 220px;
+  --content-max-width: 72ch;
+  --container-max-width: 1200px;
+  --container-max-width-wide: 1400px;
+
+  /* --- Z-Index Scale --- */
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+}
+
+/* --------------------------------------------------------------------------
+   Dark Mode — Deep Space
+   Not an inversion. An independently designed dark environment.
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] {
+  --color-primary: #4D7AFF;
+  --color-primary-light: #7DA0FF;
+  --color-primary-dark: #3366FF;
+  --color-primary-faint: rgba(77, 122, 255, 0.1);
+  --color-accent-cyan: #22D3EE;
+  --color-accent-violet: #A78BFA;
+
+  --color-success: #4ADE80;
+  --color-success-light: rgba(74, 222, 128, 0.1);
+  --color-warning: #FACC15;
+  --color-warning-light: rgba(250, 204, 21, 0.1);
+  --color-error: #F87171;
+  --color-error-light: rgba(248, 113, 113, 0.1);
+  --color-info: #60A5FA;
+  --color-info-light: rgba(96, 165, 250, 0.1);
+
+  --color-bg: var(--color-neutral-900);
+  --color-bg-alt: var(--color-neutral-950);
+  --color-bg-recessed: var(--color-neutral-950);
+  --color-surface: var(--color-neutral-800);
+  --color-surface-raised: var(--color-neutral-700);
+  --color-overlay: rgba(2, 6, 23, 0.75);
+
+  --color-text: var(--color-neutral-100);
+  --color-text-secondary: var(--color-neutral-400);
+  --color-text-tertiary: var(--color-neutral-500);
+  --color-text-inverse: var(--color-neutral-900);
+  --color-text-link: var(--color-primary);
+  --color-text-link-hover: var(--color-primary-light);
+
+  --color-border: var(--color-neutral-700);
+  --color-border-strong: var(--color-neutral-600);
+  --color-border-focus: var(--color-primary);
+
+  --color-code-bg: var(--color-neutral-950);
+  --color-code-bg-header: var(--color-neutral-900);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+  --shadow-focus: 0 0 0 2px rgba(77, 122, 255, 0.5);
+}
+
+/* --------------------------------------------------------------------------
+   System Preference Detection (first visit, no stored preference)
+   -------------------------------------------------------------------------- */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-primary: #4D7AFF;
+    --color-primary-light: #7DA0FF;
+    --color-primary-dark: #3366FF;
+    --color-primary-faint: rgba(77, 122, 255, 0.1);
+    --color-accent-cyan: #22D3EE;
+    --color-accent-violet: #A78BFA;
+
+    --color-success: #4ADE80;
+    --color-success-light: rgba(74, 222, 128, 0.1);
+    --color-warning: #FACC15;
+    --color-warning-light: rgba(250, 204, 21, 0.1);
+    --color-error: #F87171;
+    --color-error-light: rgba(248, 113, 113, 0.1);
+    --color-info: #60A5FA;
+    --color-info-light: rgba(96, 165, 250, 0.1);
+
+    --color-bg: var(--color-neutral-900);
+    --color-bg-alt: var(--color-neutral-950);
+    --color-bg-recessed: var(--color-neutral-950);
+    --color-surface: var(--color-neutral-800);
+    --color-surface-raised: var(--color-neutral-700);
+    --color-overlay: rgba(2, 6, 23, 0.75);
+
+    --color-text: var(--color-neutral-100);
+    --color-text-secondary: var(--color-neutral-400);
+    --color-text-tertiary: var(--color-neutral-500);
+    --color-text-inverse: var(--color-neutral-900);
+    --color-text-link: var(--color-primary);
+    --color-text-link-hover: var(--color-primary-light);
+
+    --color-border: var(--color-neutral-700);
+    --color-border-strong: var(--color-neutral-600);
+    --color-border-focus: var(--color-primary);
+
+    --color-code-bg: var(--color-neutral-950);
+    --color-code-bg-header: var(--color-neutral-900);
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+    --shadow-focus: 0 0 0 2px rgba(77, 122, 255, 0.5);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced Motion
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 1ms;
+    --duration-base: 1ms;
+    --duration-moderate: 1ms;
+    --duration-slow: 1ms;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Theme Transition (applied briefly during toggle)
+   -------------------------------------------------------------------------- */
+
+.theme-transitioning,
+.theme-transitioning *,
+.theme-transitioning *::before,
+.theme-transitioning *::after {
+  transition:
+    background-color var(--duration-moderate) var(--ease-default),
+    color var(--duration-moderate) var(--ease-default),
+    border-color var(--duration-moderate) var(--ease-default) !important;
+}

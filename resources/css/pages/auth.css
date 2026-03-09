@@ -1,0 +1,72 @@
+/* ==========================================================================
+   Auth Pages
+   Login, register — centered form card.
+   ========================================================================== */
+
+.auth-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: calc(100vh - var(--header-height));
+  padding: var(--space-8) var(--space-4);
+}
+
+.auth-card {
+  inline-size: 100%;
+  max-inline-size: 28rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-lg);
+}
+
+.auth-card__header {
+  text-align: center;
+  margin-block-end: var(--space-8);
+}
+
+.auth-card__logo {
+  display: flex;
+  justify-content: center;
+  margin-block-end: var(--space-4);
+}
+
+.auth-card__title {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  margin-block-end: var(--space-2);
+}
+
+.auth-card__subtitle {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.auth-card__divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-block: var(--space-6);
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+}
+
+.auth-card__divider::before,
+.auth-card__divider::after {
+  content: "";
+  flex: 1;
+  block-size: 1px;
+  background-color: var(--color-border);
+}
+
+.auth-card__footer {
+  text-align: center;
+  margin-block-start: var(--space-6);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.auth-card__footer a {
+  font-weight: var(--weight-medium);
+}

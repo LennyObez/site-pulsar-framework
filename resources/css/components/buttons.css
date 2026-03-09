@@ -1,0 +1,135 @@
+/* ==========================================================================
+   Buttons
+   Primary, secondary, ghost, accent, destructive. Three sizes.
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.btn:focus-visible {
+  box-shadow: var(--shadow-focus);
+  outline: none;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* --- Sizes --- */
+
+.btn--sm {
+  block-size: 2rem;
+  padding-inline: var(--space-3);
+  font-size: var(--text-xs);
+}
+
+.btn--md {
+  block-size: 2.5rem;
+  padding-inline: var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.btn--lg {
+  block-size: 3rem;
+  padding-inline: var(--space-6);
+  font-size: var(--text-base);
+}
+
+/* --- Primary --- */
+
+.btn--primary {
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.btn--primary:active {
+  background-color: #001F73;
+}
+
+/* --- Secondary --- */
+
+.btn--secondary {
+  background-color: transparent;
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.btn--secondary:hover {
+  background-color: var(--color-primary-faint);
+}
+
+.btn--secondary:active {
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+/* --- Ghost --- */
+
+.btn--ghost {
+  background-color: transparent;
+  color: var(--color-text-secondary);
+}
+
+.btn--ghost:hover {
+  background-color: var(--color-bg-recessed);
+  color: var(--color-text);
+}
+
+/* --- Accent --- */
+
+.btn--accent {
+  background-color: var(--color-accent-cyan);
+  color: var(--color-neutral-900);
+}
+
+.btn--accent:hover {
+  background-color: #06B6D4;
+}
+
+/* --- Destructive --- */
+
+.btn--destructive {
+  background-color: var(--color-error);
+  color: var(--color-text-inverse);
+}
+
+.btn--destructive:hover {
+  background-color: #B91C1C;
+}
+
+/* --- Icon-only --- */
+
+.btn--icon {
+  padding-inline: 0;
+  inline-size: 2.5rem;
+}
+
+.btn--icon.btn--sm {
+  inline-size: 2rem;
+}
+
+.btn--icon.btn--lg {
+  inline-size: 3rem;
+}

@@ -1,0 +1,117 @@
+/* ==========================================================================
+   Print Stylesheet
+   ========================================================================== */
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    background: transparent !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+
+  /* Hide non-content elements */
+  .site-header,
+  .site-footer,
+  .docs-sidebar,
+  .docs-toc,
+  .docs-toc-mobile,
+  .docs-sidebar-toggle,
+  .search-modal,
+  .lang-switcher,
+  .pagination,
+  .newsletter,
+  .btn,
+  nav[aria-label="Breadcrumb"] {
+    display: none !important;
+  }
+
+  /* Typography */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  h1 { font-size: 24pt; }
+  h2 { font-size: 18pt; margin-block-start: 24pt; }
+  h3 { font-size: 14pt; }
+
+  p, li, blockquote {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Links */
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    font-weight: normal;
+    color: #666 !important;
+  }
+
+  a[href^="#"]::after,
+  a[href^="javascript:"]::after {
+    content: "";
+  }
+
+  /* Code */
+  pre, code {
+    font-family: 'Courier New', monospace;
+    font-size: 9pt;
+  }
+
+  pre {
+    border: 1px solid #ccc !important;
+    padding: 8pt;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+
+  code {
+    background: #f5f5f5 !important;
+    padding: 1pt 3pt;
+  }
+
+  /* Tables */
+  table {
+    border-collapse: collapse;
+  }
+
+  th, td {
+    border: 1px solid #ccc !important;
+    padding: 4pt 8pt;
+  }
+
+  /* Images */
+  img {
+    max-width: 100% !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Layout */
+  .docs-layout {
+    display: block;
+  }
+
+  .docs-content {
+    max-inline-size: none;
+    padding: 0;
+  }
+
+  /* Page margins */
+  @page {
+    margin: 2cm;
+  }
+}

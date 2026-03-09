@@ -1,0 +1,208 @@
+{
+  "name": "pulsar-framework",
+  "version": "1.0.0",
+  "displayName": "Pulsar Framework Official",
+  "description": "Official theme for the Pulsar Framework website — precision-engineered design for a precision-engineered framework",
+  "author": "Lenny Obez",
+  "authorUrl": "https://github.com/LennyObez",
+  "license": "proprietary",
+  "parent": null,
+  "pulsarVersionConstraint": ">=1.0.0-rc.11",
+  "regions": ["header", "content", "sidebar", "footer"],
+  "supportedContentTypes": ["page", "article"],
+  "tokens": {
+    "color-primary": {
+      "type": "color",
+      "value": "#0039CB",
+      "label": "Pulsar Blue",
+      "group": "brand"
+    },
+    "color-primary-light": {
+      "type": "color",
+      "value": "#4D7AFF",
+      "label": "Pulsar Blue Light",
+      "group": "brand"
+    },
+    "color-primary-dark": {
+      "type": "color",
+      "value": "#002A99",
+      "label": "Pulsar Indigo",
+      "group": "brand"
+    },
+    "color-primary-faint": {
+      "type": "color",
+      "value": "#E8EEFB",
+      "label": "Pulsar Blue Faint",
+      "group": "brand"
+    },
+    "color-accent-cyan": {
+      "type": "color",
+      "value": "#22D3EE",
+      "label": "Beam Cyan",
+      "group": "brand"
+    },
+    "color-accent-violet": {
+      "type": "color",
+      "value": "#7C3AED",
+      "label": "Nebula Violet",
+      "group": "brand"
+    },
+    "color-success": {
+      "type": "color",
+      "value": "#16A34A",
+      "label": "Success Green",
+      "group": "semantic"
+    },
+    "color-warning": {
+      "type": "color",
+      "value": "#CA8A04",
+      "label": "Warning Amber",
+      "group": "semantic"
+    },
+    "color-error": {
+      "type": "color",
+      "value": "#DC2626",
+      "label": "Error Red",
+      "group": "semantic"
+    },
+    "color-info": {
+      "type": "color",
+      "value": "#2563EB",
+      "label": "Info Blue",
+      "group": "semantic"
+    },
+    "color-bg-light": {
+      "type": "color",
+      "value": "#F8FAFC",
+      "label": "Background Light",
+      "group": "surface"
+    },
+    "color-bg-dark": {
+      "type": "color",
+      "value": "#0F172A",
+      "label": "Background Dark",
+      "group": "surface"
+    },
+    "color-bg-dark-alt": {
+      "type": "color",
+      "value": "#1E293B",
+      "label": "Background Dark Alt",
+      "group": "surface"
+    },
+    "color-text-primary": {
+      "type": "color",
+      "value": "#0F172A",
+      "label": "Text Primary",
+      "group": "text"
+    },
+    "color-text-secondary": {
+      "type": "color",
+      "value": "#475569",
+      "label": "Text Secondary",
+      "group": "text"
+    },
+    "color-text-dark-primary": {
+      "type": "color",
+      "value": "#F1F5F9",
+      "label": "Text Dark Primary",
+      "group": "text"
+    },
+    "color-text-dark-secondary": {
+      "type": "color",
+      "value": "#94A3B8",
+      "label": "Text Dark Secondary",
+      "group": "text"
+    },
+    "color-border": {
+      "type": "color",
+      "value": "#E2E8F0",
+      "label": "Border Light",
+      "group": "border"
+    },
+    "color-border-dark": {
+      "type": "color",
+      "value": "#334155",
+      "label": "Border Dark",
+      "group": "border"
+    },
+    "color-code-bg": {
+      "type": "color",
+      "value": "#0F172A",
+      "label": "Code Background",
+      "group": "code"
+    },
+    "font-heading": {
+      "type": "font",
+      "value": "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+      "label": "Heading Font"
+    },
+    "font-body": {
+      "type": "font",
+      "value": "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+      "label": "Body Font"
+    },
+    "font-mono": {
+      "type": "font",
+      "value": "'JetBrains Mono', 'Fira Code', 'Source Code Pro', 'Cascadia Code', Consolas, monospace",
+      "label": "Mono Font"
+    },
+    "radius-sm": {
+      "type": "size",
+      "value": "4px",
+      "label": "Radius Small"
+    },
+    "radius-md": {
+      "type": "size",
+      "value": "6px",
+      "label": "Radius Medium"
+    },
+    "radius-lg": {
+      "type": "size",
+      "value": "8px",
+      "label": "Radius Large"
+    },
+    "radius-xl": {
+      "type": "size",
+      "value": "12px",
+      "label": "Radius XL"
+    },
+    "radius-pill": {
+      "type": "size",
+      "value": "9999px",
+      "label": "Radius Pill"
+    }
+  },
+  "settings": {
+    "fontDisplayStrategy": "swap",
+    "darkModeDefault": false,
+    "codeBlockTheme": "pulsar-observatory"
+  },
+  "assets": {
+    "css": [
+      "css/design-tokens.css",
+      "css/base.css",
+      "css/components/header.css",
+      "css/components/footer.css",
+      "css/components/buttons.css",
+      "css/components/cards.css",
+      "css/components/code-block.css",
+      "css/components/alerts.css",
+      "css/components/badges.css",
+      "css/components/forms.css",
+      "css/components/nav.css",
+      "css/components/search-modal.css",
+      "css/components/language-switcher.css",
+      "css/components/breadcrumbs.css",
+      "css/components/pagination.css"
+    ],
+    "fonts": [
+      "fonts/inter-var-latin.woff2",
+      "fonts/jetbrains-mono-latin.woff2"
+    ]
+  },
+  "supports": {
+    "darkMode": true,
+    "rtl": false,
+    "customCss": true
+  }
+}

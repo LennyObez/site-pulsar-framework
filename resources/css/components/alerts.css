@@ -1,0 +1,94 @@
+/* ==========================================================================
+   Alerts / Callouts
+   Info, warning, error, success, tip, note.
+   ========================================================================== */
+
+.alert {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border-inline-start: 3px solid;
+  margin-block-end: var(--space-4);
+}
+
+.alert__icon {
+  flex-shrink: 0;
+  font-size: var(--text-lg);
+  line-height: 1.4;
+}
+
+.alert__body {
+  flex: 1;
+}
+
+.alert__title {
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-sm);
+  margin-block-end: var(--space-1);
+}
+
+.alert__text {
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+}
+
+/* --- Variants --- */
+
+.alert--info {
+  border-color: var(--color-info);
+  background-color: var(--color-info-light);
+  color: var(--color-info);
+}
+
+.alert--info .alert__body { color: var(--color-text); }
+
+.alert--warning {
+  border-color: var(--color-warning);
+  background-color: var(--color-warning-light);
+  color: var(--color-warning);
+}
+
+.alert--warning .alert__body { color: var(--color-text); }
+
+.alert--error {
+  border-color: var(--color-error);
+  background-color: var(--color-error-light);
+  color: var(--color-error);
+}
+
+.alert--error .alert__body { color: var(--color-text); }
+
+.alert--success {
+  border-color: var(--color-success);
+  background-color: var(--color-success-light);
+  color: var(--color-success);
+}
+
+.alert--success .alert__body { color: var(--color-text); }
+
+.alert--tip {
+  border-color: var(--color-accent-violet);
+  background-color: #EDE9FE;
+  color: var(--color-accent-violet);
+}
+
+.alert--tip .alert__body { color: var(--color-text); }
+
+.alert--note {
+  border-color: var(--color-neutral-400);
+  background-color: var(--color-bg-recessed);
+  color: var(--color-neutral-500);
+}
+
+.alert--note .alert__body { color: var(--color-text); }
+
+/* --- Dark Mode --- */
+
+[data-theme="dark"] .alert--tip {
+  background-color: rgba(124, 58, 237, 0.1);
+}
+
+[data-theme="dark"] .alert--note {
+  background-color: var(--color-surface);
+}

@@ -1,0 +1,118 @@
+/* ==========================================================================
+   Navigation
+   Primary nav with dropdown menus, active states.
+   ========================================================================== */
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.nav__item {
+  position: relative;
+}
+
+.nav__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.nav__link:hover {
+  color: var(--color-text);
+  background-color: var(--color-bg-recessed);
+}
+
+.nav__link--active {
+  color: var(--color-primary);
+}
+
+.nav__link--active:hover {
+  color: var(--color-primary);
+}
+
+/* --- Dropdown --- */
+
+.nav__dropdown {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  min-inline-size: 220px;
+  padding: var(--space-2);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition:
+    opacity var(--duration-moderate) var(--ease-default),
+    transform var(--duration-moderate) var(--ease-default),
+    visibility var(--duration-moderate);
+  z-index: var(--z-dropdown);
+}
+
+.nav__item:hover .nav__dropdown,
+.nav__item:focus-within .nav__dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nav__dropdown-link {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.nav__dropdown-link:hover {
+  color: var(--color-text);
+  background-color: var(--color-bg-recessed);
+}
+
+.nav__dropdown-divider {
+  block-size: 1px;
+  background-color: var(--color-border);
+  margin-block: var(--space-1);
+}
+
+/* --- Mobile Nav --- */
+
+.nav--mobile {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-1);
+}
+
+.nav--mobile .nav__link {
+  font-size: var(--text-base);
+  padding: var(--space-3) var(--space-4);
+}
+
+.nav--mobile .nav__dropdown {
+  position: static;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  box-shadow: none;
+  border: none;
+  background: transparent;
+  padding-inline-start: var(--space-4);
+}
