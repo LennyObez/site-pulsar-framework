@@ -15,10 +15,15 @@ Thumbs.db
 .psalm-cache/
 *.log
 
-# Runtime / app temp
-/bootstrap/cache/
-/storage/
-/var/
+# Runtime (ephemeral, regenerated on deploy)
+/var/cache/
+/var/log/
+
+# Storage (persistent app data, managed outside git)
+/storage/uploads/
+/storage/exports/
+
+# Temp
 tmp/
 .cache/
 

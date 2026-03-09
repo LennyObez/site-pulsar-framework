@@ -1,0 +1,45 @@
+{
+  "name": "lennyobez/pulsar-website",
+  "description": "Official website for the Pulsar Framework",
+  "type": "project",
+  "license": "proprietary",
+  "require": {
+    "php": ">=8.5",
+    "lennyobez/pulsar": "^1.0"
+  },
+  "require-dev": {
+    "phpstan/phpstan": "^2.0",
+    "phpunit/phpunit": "^13"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "app/",
+      "App\\Extension\\Docs\\": "extensions/ext-docs/src/",
+      "App\\Extension\\Blog\\": "extensions/ext-blog/src/",
+      "App\\Extension\\Newsletter\\": "extensions/ext-newsletter/src/",
+      "App\\Extension\\Showcase\\": "extensions/ext-showcase/src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "App\\Tests\\": "tests/"
+    }
+  },
+  "repositories": [
+    {
+      "type": "path",
+      "url": "../pulsar-framework",
+      "options": {
+        "symlink": true
+      }
+    }
+  ],
+  "scripts": {
+    "serve": "php -S localhost:8000 -t public",
+    "test": "phpunit -c phpunit.xml",
+    "phpstan": "phpstan analyse -c phpstan.neon"
+  },
+  "config": {
+    "sort-packages": true
+  }
+}
